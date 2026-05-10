@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#07020a">
+<meta name="referrer" content="no-referrer">
+<title>Starbase Sync Agent — Design Partner Proposal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2307020a'/%3E%3Ctext x='50' y='66' font-family='monospace' font-size='62' font-weight='900' text-anchor='middle' fill='%23ff2bd9'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/p/_assets/pitch.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="brand-text">Yoshi Kondo · MusicAI Lab</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang="ja" class="active" aria-pressed="true">日本語</button>
+      <button data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <!-- ============ JAPANESE ============ -->
+  <div class="lang-block-ja">
+
+    <header>
+      <div class="eyebrow">Starbase 様向け / 30日間 デザインパートナー・パイロット</div>
+      <h1>シンク・ブランド案件を<br><span class="accent">3倍</span>に。同じ人員のまま。</h1>
+      <p class="lede">Starbase様のロスターをブランド・シンク案件にマッチングし、JP/EN両言語のピッチ案とワンシートを自動生成するAIエージェント。BDコーディネーターの作業時間を <strong>週23時間 → 週5時間</strong>に圧縮し、四半期あたりのピッチ機会を <em>3〜5倍</em>に拡張します。</p>
+      <p class="lede">送信前は必ずBDリードが承認。エージェントが独断で送信することはありません。</p>
+    </header>
+
+    <section>
+      <h2>現状：BDコーディネーターの一週間</h2>
+      <p>マニュアル運用での週間内訳と人件費の概算（月額¥50万のコーディネーター換算）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>業務</th><th class="num">時間/週</th><th class="num">コスト/週</th></tr></thead>
+          <tbody>
+            <tr><td>案件モニタリング（30以上のソース）</td><td class="num">5時間</td><td class="num">¥15,600</td></tr>
+            <tr><td>カタログ ↔ 案件マッチング</td><td class="num">8時間</td><td class="num">¥25,000</td></tr>
+            <tr><td>ピッチ ＋ ワンシート作成</td><td class="num">6時間</td><td class="num">¥18,800</td></tr>
+            <tr><td>フォローアップ・スケジューリング</td><td class="num">4時間</td><td class="num">¥12,500</td></tr>
+            <tr><td>権利・クリアランスのやり取り</td><td class="num">5時間</td><td class="num">¥15,600</td></tr>
+            <tr class="total"><td><strong>BD作業（合計）</strong></td><td class="num"><strong>週28時間</strong></td><td class="num"><strong>約¥87,500/週</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>コーディネーター稼働時間の<strong>約7割が事務作業</strong>。クロージング業務はその裏側に追いやられています。さらに、<strong>「時間がなくてピッチできなかった案件」</strong>という見えないコストも累積していきます。</p>
+    </section>
+
+    <section>
+      <h2>エージェント導入後</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ステップ</th><th>現状</th><th>エージェント導入後</th></tr></thead>
+          <tbody>
+            <tr><td>案件モニタリング</td><td class="num">週5時間</td><td>50以上のソースを常時監視</td></tr>
+            <tr><td>カタログマッチング</td><td class="num">週8時間</td><td>案件ごとに数秒</td></tr>
+            <tr><td>ピッチ ＋ ワンシート作成</td><td class="num">週6時間</td><td>自動生成、人が承認</td></tr>
+            <tr><td>フォローアップ（3日 / 7日 / 14日）</td><td class="num">週4時間</td><td>完全自動</td></tr>
+            <tr><td>CRMログ</td><td>—</td><td>標準実装</td></tr>
+            <tr class="total"><td><strong>BD作業（合計）</strong></td><td class="num"><strong>週23時間</strong></td><td class="num"><strong>週5時間程度</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="label">Human-in-the-Loop</span>
+        <p>エージェントは <strong>ピッチ案の作成と送信予約まで</strong> を担い、<strong>承認・送信・交渉・契約</strong> はBDリードが行います。アーティストとブランドへの責任は、常に人間側にあります。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>セービング（試算）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>視点</th><th>効果</th></tr></thead>
+          <tbody>
+            <tr><td>人件費削減</td><td>BDコーディネーター1名あたり <strong class="accent">年間約¥250万</strong>のコストカット相当（稼働の50%を高付加価値業務に再配分）</td></tr>
+            <tr><td>案件処理量</td><td>同じ人員で <strong class="accent">四半期あたり3倍</strong>のピッチ機会</td></tr>
+            <tr><td>新規収益化</td><td>追加プレースメント10件/年 × 平均$5,000 = <strong class="accent">$50,000+ の新規収益</strong>（保守的試算）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>パイロット条件（30日間）</h2>
+      <ul>
+        <li>Starbaseロスターに最適化されたエージェント（MyM、Matt Cab、Grace Aimi、YOSHI、その他）</li>
+        <li>JP/EN両言語のピッチドラフト ＋ ワンシート生成</li>
+        <li>週次チューニングセッション（30分、Yoshi同席）</li>
+        <li>ファウンディングカスタマー価格：<strong class="accent">月額 ¥150,000</strong>（12ヶ月固定／通常価格 月額¥300,000）</li>
+        <li>パイロット中はいつでもキャンセル可能。30日以降のコミットメントなし</li>
+      </ul>
+
+      <h3>ROIサマリー（パイロット価格）</h3>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td>年間コスト</td><td class="num">¥150,000 × 12 = <strong>¥1,800,000</strong></td></tr>
+            <tr><td>保守的なリターン</td><td class="num">人件費削減 ¥2,500,000 ＋ 新規収益 $50,000</td></tr>
+            <tr class="total"><td><strong>ペイバック</strong></td><td><strong>1案件成約で1ヶ月以内に回収</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>御社にお願いしたいこと</h3>
+      <ul>
+        <li>パイロット中、BDリード様から週30分のフィードバック</li>
+        <li>パイロット後、リファレンス顧客としてのご紹介許諾</li>
+        <li>率直な「効く / 効かない」のシグナル</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>スケジュール</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>第0週</strong></td><td>キックオフ、ロスターと案件ソースの連携</td></tr>
+            <tr><td><strong>第1〜2週</strong></td><td>エージェント稼働、ピッチレビュー開始</td></tr>
+            <tr><td><strong>第3週</strong></td><td>ヒット／ミスを基にチューニング</td></tr>
+            <tr><td><strong>第4週</strong></td><td>継続判断（ファウンディング価格でそのまま継続、または終了）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>なぜ今か</h2>
+      <p>Starbaseさんにはブランド側の需要とロスターがあります。私にはエージェント基盤、JP/ENバイリンガル運用、音楽業界のコンテキストがあります。</p>
+      <p>シンク領域は、AIが「時間削減」だけでなく「<em>実際の売上</em>」を生む数少ない音楽業界ワークフローの一つです。最初に動いた企業がカテゴリーを取ります。</p>
+    </section>
+
+    <div class="cta-block">
+      <h2>次のステップ</h2>
+      <p>今週中に30分のお打ち合わせを。<strong>初日に動くプロトタイプ</strong>をお見せします。Starbaseロスター数曲を仮実装し、ライブで案件マッチング → ピッチ生成までデモします。</p>
+      <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=Starbase%20Sync%20Agent%20%E2%80%94%20%E3%81%8A%E6%89%93%E3%81%A1%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E4%BB%B6">30分のお打ち合わせを依頼する</a>
+    </div>
+
+  </div><!-- /lang-block-ja -->
+
+  <!-- ============ ENGLISH ============ -->
+  <div class="lang-block-en">
+
+    <header>
+      <div class="eyebrow">For Starbase / 30-Day Design Partner Pilot</div>
+      <h1>Pitch <span class="accent">3×</span> more sync &amp; brand opportunities. Same headcount.</h1>
+      <p class="lede">An AI agent that matches your roster to active sync/brand briefs, drafts bilingual pitches, generates one-sheets, and tracks follow-ups. <strong>BD admin time drops from 23 hrs/week to ~5 hrs/week.</strong> Quarterly pitch volume scales <em>3–5×</em>.</p>
+      <p class="lede">Your BD lead approves every pitch before it sends. The agent never sends autonomously.</p>
+    </header>
+
+    <section>
+      <h2>The Pain Today</h2>
+      <p>A typical week for one BD/sync coordinator (loaded cost ~¥500K/mo):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th class="num">Hrs/wk</th><th class="num">Cost/wk</th></tr></thead>
+          <tbody>
+            <tr><td>Brief monitoring (30+ sources)</td><td class="num">5</td><td class="num">¥15,600</td></tr>
+            <tr><td>Catalog ↔ brief matching</td><td class="num">8</td><td class="num">¥25,000</td></tr>
+            <tr><td>Pitch + one-sheet drafting</td><td class="num">6</td><td class="num">¥18,800</td></tr>
+            <tr><td>Follow-ups, scheduling, status</td><td class="num">4</td><td class="num">¥12,500</td></tr>
+            <tr><td>Rights/clearance back-and-forth</td><td class="num">5</td><td class="num">¥15,600</td></tr>
+            <tr class="total"><td><strong>Total admin</strong></td><td class="num"><strong>28 hrs/wk</strong></td><td class="num"><strong>~¥87,500/wk</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>~70% of a BD coordinator's week is admin.</strong> Closing happens in the margins. Plus the invisible cost: deals that never get pitched because nobody had time.</p>
+    </section>
+
+    <section>
+      <h2>With the Agent</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>Today</th><th>With Agent</th></tr></thead>
+          <tbody>
+            <tr><td>Brief monitoring</td><td class="num">5 hrs/wk</td><td>Continuous, 50+ sources</td></tr>
+            <tr><td>Catalog matching</td><td class="num">8 hrs/wk</td><td>Seconds per brief</td></tr>
+            <tr><td>Pitch + one-sheet drafting</td><td class="num">6 hrs/wk</td><td>Auto-drafted, human approves</td></tr>
+            <tr><td>Follow-ups (day 3 / 7 / 14)</td><td class="num">4 hrs/wk</td><td>Fully automated</td></tr>
+            <tr><td>CRM logging</td><td>—</td><td>Built-in</td></tr>
+            <tr class="total"><td><strong>Total admin</strong></td><td class="num"><strong>23 hrs/wk</strong></td><td class="num"><strong>~5 hrs/wk</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="label">Human-in-the-Loop</span>
+        <p>The agent handles <strong>discovery, matching, drafting, and queueing for send</strong>. <strong>Approval, sending, negotiation, and contracts</strong> stay with your BD lead. The artist and brand relationship always sits with a human.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Savings (Conservative)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Buyer view</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>Labor cost</td><td><strong class="accent">~¥2.5M/yr saved</strong> per BD coordinator (50% of the week reallocated to higher-value work)</td></tr>
+            <tr><td>Deal velocity</td><td><strong class="accent">3× pitch volume</strong> per quarter, same headcount</td></tr>
+            <tr><td>Revenue activation</td><td>10+ extra placements/yr × $5K avg = <strong class="accent">$50K+ new revenue</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pilot Terms (30 Days)</h2>
+      <ul>
+        <li>Agent customized to Starbase roster (MyM, Matt Cab, Grace Aimi, YOSHI, others)</li>
+        <li>Bilingual JP/EN pitch drafts + one-sheet generation</li>
+        <li>Weekly tuning session (30 min with Yoshi)</li>
+        <li>Founding rate: <strong class="accent">¥150,000 / month</strong>, locked for 12 months (standard ¥300K)</li>
+        <li>Cancel anytime during pilot. No commitment beyond day 30.</li>
+      </ul>
+
+      <h3>ROI Summary (At Pilot Price)</h3>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td>Annual cost</td><td class="num">¥150K × 12 = <strong>¥1.8M</strong></td></tr>
+            <tr><td>Conservative return</td><td class="num">¥2.5M labor + $50K activated revenue</td></tr>
+            <tr class="total"><td><strong>Payback</strong></td><td><strong>Under 1 month if a single placement closes</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What We Ask From You</h3>
+      <ul>
+        <li>30 min/week feedback from your BD lead during pilot</li>
+        <li>Permission to use Starbase as a reference customer post-pilot</li>
+        <li>Honest "this works / this doesn't" signal</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Timeline</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Week 0</strong></td><td>Kickoff, roster + brief sources onboarded</td></tr>
+            <tr><td><strong>Week 1–2</strong></td><td>Agent live, BD reviewing pitches</td></tr>
+            <tr><td><strong>Week 3</strong></td><td>Tune based on hits/misses</td></tr>
+            <tr><td><strong>Week 4</strong></td><td>Decision point — continue at founding rate, or walk</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Now</h2>
+      <p>Starbase has the brand demand and the roster. I have agent infrastructure, bilingual JP/EN ops, and music industry context.</p>
+      <p>Sync is one of the few music workflows where AI drives <em>actual revenue</em>, not just savings. First mover here owns the category.</p>
+    </section>
+
+    <div class="cta-block">
+      <h2>Next Step</h2>
+      <p>30-min call this week. <strong>Working prototype on day 1.</strong> I'll preload a few Starbase roster tracks and demo brief matching → pitch generation live.</p>
+      <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=Starbase%20Sync%20Agent%20%E2%80%94%20Meeting%20Request">Book a 30-min call</a>
+    </div>
+
+  </div><!-- /lang-block-en -->
+
+  <footer>
+    <div>
+      <span class="confidential">Confidential</span> · For Starbase only · 他社への共有はご遠慮ください
+    </div>
+    <div>yoshi@soundraw.co.jp</div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.lang-toggle button');
+    const setLang = (lang) => {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.setAttribute('lang', lang);
+      buttons.forEach(b => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  })();
+</script>
+
+</body>
+</html>

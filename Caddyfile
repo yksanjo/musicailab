@@ -1,0 +1,39 @@
+# Caddy config for musicailab.com — bound to localhost so Cloudflare Tunnel
+# can proxy in without conflicting with Pi-hole on :80/:443.
+
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /var/www/musicailab
+	encode zstd gzip
+	file_server
+
+	# Cache static assets aggressively. HTML stays short so updates ship fast.
+	@static {
+		path *.mp4 *.webm *.jpg *.jpeg *.png *.webp *.avif *.svg *.woff *.woff2 *.css *.js
+	}
+	header @static Cache-Control "public, max-age=31536000, immutable"
+	header /*.html Cache-Control "public, max-age=300, must-revalidate"
+
+	# Range requests for video seeking.
+	header Accept-Ranges bytes
+
+	# Basic security headers (TLS terminated by Cloudflare).
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/musicailab.log {
+			roll_size 10mb
+			roll_keep 3
+		}
+		format console
+	}
+}

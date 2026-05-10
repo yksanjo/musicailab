@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#07020a">
+<meta name="referrer" content="no-referrer">
+<title>TuneCore Japan × Sync Activation — Partnership Proposal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2307020a'/%3E%3Ctext x='50' y='66' font-family='monospace' font-size='62' font-weight='900' text-anchor='middle' fill='%23ff2bd9'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #07020a; color: #f4ecff;
+  font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","JetBrains Mono","SF Mono",ui-monospace,Menlo,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 0%, #1a0628 0%, #07020a 55%, #000 100%);
+  line-height: 1.7;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay; z-index: 1;
+}
+::selection { background: #ff2bd9; color: #fff; }
+a { color: #ff2bd9; text-decoration: none; border-bottom: 1px dotted rgba(255,43,217,.5); transition: color .2s, border-color .2s; }
+a:hover { color: #fff; border-bottom-color: #fff; }
+.wrap { max-width: 880px; margin: 0 auto; padding: clamp(28px,5vw,56px) clamp(20px,5vw,48px) 80px; position: relative; z-index: 2; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(40px,6vw,64px); font-size: 12px; letter-spacing: .04em; color: #9c8aae; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #cbb6dd; text-transform: uppercase; letter-spacing: .12em; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ff2bd9; box-shadow: 0 0 12px #ff2bd9; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.92)} }
+.lang-toggle { display: flex; gap: 2px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 3px; }
+.lang-toggle button { background: transparent; color: #9c8aae; border: none; padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: all .2s; }
+.lang-toggle button.active { background: #ff2bd9; color: #07020a; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: #9c8aae; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content:""; width:24px; height:1px; background:#ff2bd9; display:inline-block; }
+h1 { font-size: clamp(28px,4.5vw,44px); line-height: 1.2; margin: 0 0 22px; font-weight: 800; letter-spacing: -.015em; color: #fff; }
+h1 .accent { color: #ff2bd9; }
+.lede { font-size: clamp(15px,1.7vw,18px); color: #d8c8e8; line-height: 1.7; margin: 0 0 12px; max-width: 720px; }
+.lede strong { color: #fff; font-weight: 700; }
+.lede em { color: #ff2bd9; font-style: normal; font-weight: 600; }
+section { margin-top: clamp(48px,7vw,80px); }
+h2 { font-size: clamp(20px,2.4vw,26px); margin: 0 0 18px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+h3 { font-size: 14px; margin: 28px 0 10px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .1em; }
+p { margin: 0 0 14px; color: #d8c8e8; }
+strong { color: #fff; font-weight: 700; }
+.accent { color: #ff2bd9; }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+th, td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; vertical-align: top; }
+th { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #9c8aae; font-weight: 700; border-bottom-color: rgba(255,255,255,.15); }
+td { color: #e0d5ec; }
+td strong { color: #fff; font-weight: 700; }
+tr.total td { border-bottom: none; padding-top: 18px; }
+tr.total td strong { color: #ff2bd9; font-size: 15px; }
+.num { font-family: "JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace; font-variant-numeric: tabular-nums; }
+ul, ol { padding-left: 20px; margin: 0 0 14px; }
+li { color: #d8c8e8; margin-bottom: 8px; }
+li strong { color: #fff; }
+.callout { background: linear-gradient(135deg, rgba(255,43,217,.08), rgba(43,207,255,.04)); border: 1px solid rgba(255,43,217,.2); border-radius: 14px; padding: clamp(20px,3vw,28px); margin: 24px 0; font-size: 14.5px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout .label { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #ff2bd9; font-weight: 800; margin-bottom: 8px; }
+.cta-block { margin-top: clamp(48px,7vw,80px); padding: clamp(28px,4vw,40px); background: linear-gradient(135deg, rgba(255,43,217,.12), rgba(157,107,255,.06)); border: 1px solid rgba(255,43,217,.28); border-radius: 18px; }
+.cta-block h2 { margin-top: 0; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; background: #ff2bd9; color: #07020a !important; border: none !important; border-bottom: none !important; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; padding: 14px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s; margin-top: 8px; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(255,43,217,.5); color: #07020a !important; }
+.cta-btn::after { content: "→"; font-size: 16px; }
+footer { margin-top: clamp(48px,7vw,80px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; color: #7a6989; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; letter-spacing: .04em; }
+footer a { color: #9c8aae; border-bottom-color: rgba(156,138,174,.3); }
+footer .confidential { color: #ff2bd9; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+.lang-block-en { display: none; }
+body.lang-en .lang-block-ja { display: none; }
+body.lang-en .lang-block-en { display: block; }
+@media (max-width: 600px) {
+  th, td { padding: 10px 8px; font-size: 13px; }
+  .topbar { gap: 12px; }
+  .brand-text { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="brand-text">Yoshi Kondo · MusicAI Lab</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang="ja" class="active" aria-pressed="true">日本語</button>
+      <button data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <!-- ============ JAPANESE ============ -->
+  <div class="lang-block-ja">
+
+    <header>
+      <div class="eyebrow">TuneCore Japan 様向け / パートナーシップご提案</div>
+      <h1>200万曲のうち、<br>シンクで動いているのは<span class="accent">5%未満</span>。</h1>
+      <p class="lede">TuneCore Japan様のカタログから、シンク用途で実際にピッチされた経験のある楽曲は、推定で<strong>全体の5%未満</strong>。残り95%以上は収益を生まない<em>休眠在庫</em>です。</p>
+      <p class="lede">需要側 — シンクスーパーバイザー、広告代理店、ブランドチーム — は常にインディー楽曲を探しています。摩擦は発見・マッチング・ピッチ量。御社の開発工数ゼロで、新規収益ストリームを作るレベニューシェア型のご提案です。</p>
+    </header>
+
+    <section>
+      <h2>機会の構造</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>側面</th><th>現状</th></tr></thead>
+          <tbody>
+            <tr><td>カタログ</td><td><strong>200万曲以上</strong>（業界最大級のインディー資産）</td></tr>
+            <tr><td>シンクピッチ済み比率</td><td>推定 <strong class="accent">5%未満</strong></td></tr>
+            <tr><td>休眠在庫</td><td><strong>190万曲以上</strong> — ゼロ収益</td></tr>
+            <tr><td>需要側</td><td>JP/グローバルのスーパーバイザー、代理店、ブランドが常時インディーを捜索</td></tr>
+            <tr><td>ボトルネック</td><td>マッチング・ピッチ生成・量のスケール（人手では不可能）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>ご提案する構造</h2>
+      <p>レベニューシェア型のパートナーシップ：</p>
+      <ul>
+        <li>AIエージェントが <strong>50以上のブリーフソース</strong>（JP・グローバル）を常時監視</li>
+        <li>御社プラットフォーム経由で <strong>オプトインしたアーティスト</strong> とマッチング</li>
+        <li>JP/EN両言語のピッチを自動ドラフト、<strong>送信前は必ず人間が承認</strong></li>
+        <li>成約案件のプレースメントフィーから <strong class="accent">20〜30% を TuneCore がレベニューシェアで受領</strong></li>
+        <li>御社側の開発工数：<strong>ゼロ</strong>（オプトインフローの軽量な統合のみ）</li>
+      </ul>
+      <div class="callout">
+        <span class="label">Why this works for TuneCore</span>
+        <p>御社の事業モデルは「アーティストに支払われる金額の最大化」がヒーローメトリック。シンクプレースメントは <strong>1案件で年間ストリーミング収益数年分</strong>に相当することも珍しくなく、メトリックを直接押し上げます。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>TuneCore にとってのメリット</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>アセット</th><th>バリュー</th></tr></thead>
+          <tbody>
+            <tr><td>休眠在庫からの新規収益</td><td>御社の収益増 ＋ アーティスト支払額増（両方ヒット）</td></tr>
+            <tr><td>CD Baby / DistroKid Japan との差別化</td><td>「シンクアクティベーション」はJP市場で独自機能になり得る</td></tr>
+            <tr><td>開発工数</td><td><strong class="accent">ゼロ</strong> — 構築・統合・運用は当方</td></tr>
+            <tr><td>解約率の低下</td><td>シンク収益のあるアーティストは継続率が圧倒的に高い</td></tr>
+            <tr><td>ヒーローメトリック</td><td>累計支払額（¥）の押し上げ → グロース・ナラティブを直接強化</td></tr>
+            <tr><td>ブランドポジショニング</td><td>「アーティストが本当に稼げるプラットフォーム」のリポジショニング</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>90日間パイロット</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Day 0–30</strong></td><td>トップ1,000オプトインアーティストをオンボード。エージェントが案件を発見、手動ピッチ送信（アーティスト承認あり）</td></tr>
+            <tr><td><strong>Day 30–60</strong></td><td>10,000人にスケール。成約率を改善。サンプル案件をクロージングまで通す</td></tr>
+            <tr><td><strong>Day 60–90</strong></td><td>判断ポイント — TuneCore Sync Tier（プレミアム・アップセル）として製品化、または全体展開</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>12ヶ月の保守的予測</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目</th><th class="num">数値</th></tr></thead>
+          <tbody>
+            <tr><td>アクティブ・オプトインアーティスト数</td><td class="num">10,000人</td></tr>
+            <tr><td>成約率（保守的）</td><td class="num">5%</td></tr>
+            <tr><td>平均プレースメントフィー</td><td class="num">$5,000</td></tr>
+            <tr><td>プレースメント総額（年間）</td><td class="num">$2,500,000</td></tr>
+            <tr><td>TuneCore シェア（25%）</td><td class="num"><strong class="accent">$625,000 新規収益</strong></td></tr>
+            <tr><td>アーティスト受領（75%）</td><td class="num">$1,875,000 → 累計支払額メトリックを直接押し上げ</td></tr>
+            <tr class="total"><td><strong>御社側の開発コスト</strong></td><td class="num"><strong>$0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>※ 上記はあくまで保守的試算。トップ1,000のパイロットでベースラインを確認した上で、スケール時の数字を再校正します。</p>
+    </section>
+
+    <section>
+      <h2>御社にお願いしたいこと</h2>
+      <ul>
+        <li>アーティスト向けオプトインフロー（軽量な統合 — 推定エンジ工数1〜2スプリント）</li>
+        <li>オプトインアーティストのカタログメタデータへのアクセス</li>
+        <li>パイロット期間中の共同マーケティング</li>
+        <li>レベニューシェア・価格設定に関する意思決定権限のあるご担当者</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>なぜ私か</h2>
+      <ul>
+        <li>SOUNDRAW（東京、AI音楽スタートアップ）でBD担当</li>
+        <li>JP-ENバイリンガル、音楽業界ネイティブ</li>
+        <li>エージェント基盤を構築済み（プロトタイプ稼働中）</li>
+        <li>ブティックパートナー（Starbase等）とデザインパートナー契約で並行稼働中</li>
+        <li>インセンティブの一致：プレースメント量で両者が勝つ構造</li>
+      </ul>
+    </section>
+
+    <div class="cta-block">
+      <h2>次のステップ</h2>
+      <p>30分のお打ち合わせで構造をご説明。その後、<strong>90日パイロットへの判断を1週間以内</strong>にいただければと考えています。動くプロトタイプもお持ちします。</p>
+      <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=TuneCore%20JP%20%C3%97%20Sync%20Activation%20%E2%80%94%20%E3%81%8A%E6%89%93%E3%81%A1%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E4%BB%B6">30分のお打ち合わせを依頼する</a>
+    </div>
+
+  </div><!-- /lang-block-ja -->
+
+  <!-- ============ ENGLISH ============ -->
+  <div class="lang-block-en">
+
+    <header>
+      <div class="eyebrow">For TuneCore Japan / Partnership Proposal</div>
+      <h1>2M+ songs in catalog. <br>Less than <span class="accent">5%</span> have ever been pitched for sync.</h1>
+      <p class="lede">Best estimate: under 5% of TuneCore JP's catalog has ever been pitched for sync. The remaining 95%+ is <em>dormant inventory</em> generating zero placement revenue.</p>
+      <p class="lede">Demand side — sync supervisors, ad agencies, brand teams — is actively looking for indie tracks. The friction is discovery, matching, and pitch volume. This is a rev-share partnership that creates a new revenue stream for TuneCore with <strong>zero engineering investment</strong> on your side.</p>
+    </header>
+
+    <section>
+      <h2>The Opportunity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>Today</th></tr></thead>
+          <tbody>
+            <tr><td>Catalog</td><td><strong>2M+ songs</strong> (one of the largest indie inventories globally)</td></tr>
+            <tr><td>% ever pitched for sync</td><td>Estimated <strong class="accent">&lt;5%</strong></td></tr>
+            <tr><td>Dormant inventory</td><td><strong>1.9M+ songs</strong> — generating zero placement revenue</td></tr>
+            <tr><td>Demand side</td><td>JP + global supervisors, agencies, brands — always searching for indie</td></tr>
+            <tr><td>Bottleneck</td><td>Matching, pitching, volume — impossible at scale by hand</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proposed Structure</h2>
+      <p>A revenue-share partnership:</p>
+      <ul>
+        <li>AI agent monitors <strong>50+ brief sources</strong> (JP + global) continuously</li>
+        <li>Matches against <strong>opt-in TuneCore artists</strong> via your platform</li>
+        <li>Auto-drafts JP/EN pitches; <strong>human approval required before any send</strong></li>
+        <li><strong class="accent">TuneCore takes 20–30% of placement fees</strong> on closed deals</li>
+        <li>Engineering investment from TuneCore: <strong>zero</strong> (light opt-in flow integration only)</li>
+      </ul>
+      <div class="callout">
+        <span class="label">Why this works for TuneCore</span>
+        <p>Your hero metric is artist payouts. A single sync placement frequently equals <strong>several years of streaming revenue</strong> for an indie artist — directly amplifying your headline payout figure.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why TuneCore Says Yes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>New revenue from dormant inventory</td><td>Direct $ to TuneCore + larger artist payouts (both win)</td></tr>
+            <tr><td>Differentiation vs CD Baby / DistroKid JP</td><td>"Sync activation" becomes a unique platform feature in JP market</td></tr>
+            <tr><td>Engineering effort</td><td><strong class="accent">Zero</strong> — we build, integrate, maintain</td></tr>
+            <tr><td>Churn reduction</td><td>Artists earning sync revenue have dramatically higher retention</td></tr>
+            <tr><td>Hero metric (¥ paid out)</td><td>Directly increases — strongest growth narrative</td></tr>
+            <tr><td>Brand positioning</td><td>Repositions TuneCore as "the platform where artists actually earn"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>90-Day Pilot</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Day 0–30</strong></td><td>Onboard top 1,000 opt-in artists. Agent surfaces opportunities, manual pitch sending with artist approval</td></tr>
+            <tr><td><strong>Day 30–60</strong></td><td>Scale to 10,000. Refine close rate. Push sample deals through to closing</td></tr>
+            <tr><td><strong>Day 60–90</strong></td><td>Decision point — productize as TuneCore Sync Tier (premium upsell) or full rollout</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Conservative 12-Month Projection</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th class="num">Number</th></tr></thead>
+          <tbody>
+            <tr><td>Active opt-in artists</td><td class="num">10,000</td></tr>
+            <tr><td>Close rate (conservative)</td><td class="num">5%</td></tr>
+            <tr><td>Average placement fee</td><td class="num">$5,000</td></tr>
+            <tr><td>Total annual placement value</td><td class="num">$2,500,000</td></tr>
+            <tr><td>TuneCore share (25%)</td><td class="num"><strong class="accent">$625,000 new revenue</strong></td></tr>
+            <tr><td>Artist share (75%)</td><td class="num">$1,875,000 → directly increases payout metric</td></tr>
+            <tr class="total"><td><strong>TuneCore engineering cost</strong></td><td class="num"><strong>$0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Numbers are intentionally conservative. We recalibrate after the top-1,000 pilot baseline.</p>
+    </section>
+
+    <section>
+      <h2>What We Ask From TuneCore</h2>
+      <ul>
+        <li>Opt-in flow for artists (light integration — estimated 1–2 sprints of eng work)</li>
+        <li>Catalog metadata access for opt-in artists</li>
+        <li>Co-marketing during pilot</li>
+        <li>A decision-maker on rev-share and pricing</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why Me</h2>
+      <ul>
+        <li>BD at SOUNDRAW (Tokyo AI music)</li>
+        <li>Bilingual JP/EN; music industry native</li>
+        <li>Agent infrastructure already shipped (working prototype)</li>
+        <li>Boutique design partners (Starbase, others) running in parallel</li>
+        <li>Aligned incentive: both sides win on placement volume</li>
+      </ul>
+    </section>
+
+    <div class="cta-block">
+      <h2>Next Step</h2>
+      <p>30-min call to walk through structure. <strong>7-day decision window</strong> on a 90-day pilot. I'll bring a working prototype.</p>
+      <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=TuneCore%20JP%20%C3%97%20Sync%20Activation%20%E2%80%94%20Meeting%20Request">Book a 30-min call</a>
+    </div>
+
+  </div><!-- /lang-block-en -->
+
+  <footer>
+    <div>
+      <span class="confidential">Confidential</span> · For TuneCore Japan only · 他社への共有はご遠慮ください
+    </div>
+    <div>yoshi@soundraw.co.jp</div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.lang-toggle button');
+    const setLang = (lang) => {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.setAttribute('lang', lang);
+      buttons.forEach(b => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  })();
+</script>
+
+</body>
+</html>

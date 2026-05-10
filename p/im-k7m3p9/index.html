@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#07020a">
+<meta name="referrer" content="no-referrer">
+<title>InMusic × MusicAI Lab — AI Sound Discovery for Komplete</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2307020a'/%3E%3Ctext x='50' y='66' font-family='monospace' font-size='62' font-weight='900' text-anchor='middle' fill='%23ff2bd9'%3EI%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #07020a; color: #f4ecff;
+  font-family: "Inter","Helvetica Neue","SF Pro","JetBrains Mono","SF Mono",ui-monospace,Menlo,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 0%, #1a0628 0%, #07020a 55%, #000 100%);
+  line-height: 1.7;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay; z-index: 1;
+}
+::selection { background: #ff2bd9; color: #fff; }
+a { color: #ff2bd9; text-decoration: none; border-bottom: 1px dotted rgba(255,43,217,.5); transition: color .2s, border-color .2s; }
+a:hover { color: #fff; border-bottom-color: #fff; }
+.wrap { max-width: 880px; margin: 0 auto; padding: clamp(28px,5vw,56px) clamp(20px,5vw,48px) 80px; position: relative; z-index: 2; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(40px,6vw,64px); font-size: 12px; letter-spacing: .04em; color: #9c8aae; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #cbb6dd; text-transform: uppercase; letter-spacing: .12em; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ff2bd9; box-shadow: 0 0 12px #ff2bd9; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.92)} }
+.tag { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #ffae5e; padding: 4px 10px; background: rgba(255,174,94,0.08); border: 1px solid rgba(255,174,94,0.25); border-radius: 999px; font-weight: 700; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: #9c8aae; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content:""; width:24px; height:1px; background:#ff2bd9; display:inline-block; }
+h1 { font-size: clamp(28px,4.5vw,44px); line-height: 1.15; margin: 0 0 22px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+h1 .accent { color: #ff2bd9; }
+.lede { font-size: clamp(15px,1.7vw,18px); color: #d8c8e8; line-height: 1.7; margin: 0 0 14px; max-width: 720px; }
+.lede strong { color: #fff; font-weight: 700; }
+.lede em { color: #ff2bd9; font-style: normal; font-weight: 600; }
+section { margin-top: clamp(48px,7vw,80px); }
+h2 { font-size: clamp(20px,2.4vw,26px); margin: 0 0 18px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+h3 { font-size: 14px; margin: 28px 0 10px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .1em; }
+p { margin: 0 0 14px; color: #d8c8e8; }
+strong { color: #fff; font-weight: 700; }
+.accent { color: #ff2bd9; }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+th, td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; vertical-align: top; }
+th { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #9c8aae; font-weight: 700; border-bottom-color: rgba(255,255,255,.15); }
+td { color: #e0d5ec; }
+td strong { color: #fff; font-weight: 700; }
+tr.total td { border-bottom: none; padding-top: 18px; }
+tr.total td strong { color: #ff2bd9; font-size: 15px; }
+.num { font-family: "JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace; font-variant-numeric: tabular-nums; }
+ul, ol { padding-left: 20px; margin: 0 0 14px; }
+li { color: #d8c8e8; margin-bottom: 8px; }
+li strong { color: #fff; }
+.callout { background: linear-gradient(135deg, rgba(255,43,217,.08), rgba(43,207,255,.04)); border: 1px solid rgba(255,43,217,.2); border-radius: 14px; padding: clamp(20px,3vw,28px); margin: 24px 0; font-size: 14.5px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout .label { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #ff2bd9; font-weight: 800; margin-bottom: 8px; }
+.demo-box { font-family: "JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 18px 22px; margin: 16px 0; font-size: 13.5px; line-height: 1.6; color: #e0d5ec; }
+.demo-box .you { color: #ffae5e; }
+.demo-box .agent { color: #2bcfff; }
+.demo-box .meta { color: #7a6989; font-size: 12px; }
+.cta-block { margin-top: clamp(48px,7vw,80px); padding: clamp(28px,4vw,40px); background: linear-gradient(135deg, rgba(255,43,217,.12), rgba(157,107,255,.06)); border: 1px solid rgba(255,43,217,.28); border-radius: 18px; }
+.cta-block h2 { margin-top: 0; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; background: #ff2bd9; color: #07020a !important; border: none !important; border-bottom: none !important; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; padding: 14px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s; margin-top: 8px; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(255,43,217,.5); color: #07020a !important; }
+.cta-btn::after { content: "→"; font-size: 16px; }
+footer { margin-top: clamp(48px,7vw,80px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; color: #7a6989; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; letter-spacing: .04em; }
+footer a { color: #9c8aae; border-bottom-color: rgba(156,138,174,.3); }
+footer .confidential { color: #ff2bd9; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+@media (max-width: 600px) {
+  th, td { padding: 10px 8px; font-size: 13px; }
+  .topbar { gap: 12px; }
+  .brand-text { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="brand-text">Yoshi Kondo · MusicAI Lab</span>
+    </div>
+    <span class="tag">Post-Acquisition Integration Window</span>
+  </div>
+
+  <header>
+    <div class="eyebrow">InMusic × MusicAI Lab / Partnership Proposal</div>
+    <h1>Komplete's biggest unspoken problem:<br><span class="accent">discoverability</span>.</h1>
+    <p class="lede">Komplete + Plugin Alliance + Brainworx = an estimated <strong>50M+ presets, samples, and instruments</strong>. The average producer touches less than <strong>5%</strong> of what they own. That gap is your largest unmonetized asset — and your largest renewal-risk driver.</p>
+    <p class="lede"><strong>InMusic × MusicAI Lab</strong> — A natural-language sound discovery agent that lives inside the producer's workflow. <em>"Warm analog pad like in [reference]"</em> → matched presets across the entire NI + Plugin Alliance ecosystem in seconds. Audition. Drop into project. Keep creating.</p>
+    <p class="lede">A co-branded layer on top of your library. Producers find sounds 10× faster. You activate the value of every preset you own — and turn churn-prone subscribers into power users.</p>
+  </header>
+
+  <section>
+    <h2>The Problem</h2>
+    <p>The producer's workflow is broken in a specific, well-understood way:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reality</th><th>Symptom</th></tr></thead>
+        <tbody>
+          <tr><td>Komplete Ultimate ships with tens of thousands of instruments and presets</td><td>Producers feel "I'll never use most of this" — buyer's remorse compounds</td></tr>
+          <tr><td>Browser UX hasn't fundamentally changed since 2010</td><td>Tag-based filtering doesn't match how humans describe sound</td></tr>
+          <tr><td>Plugin Alliance and Brainworx add another layer</td><td>Cross-library search is fragmented or nonexistent</td></tr>
+          <tr><td>Producers reach for the same 20–30 presets repeatedly</td><td>The library feels static even after upgrading</td></tr>
+          <tr><td>Splice / Loopcloud / AI sample tools eat the sample market</td><td>Producer attention shifts away from owned libraries to subscription discovery</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Result: <strong>Komplete renewal becomes a "do I really use this?" decision, not "of course I'm renewing"</strong>. That decision moment is the largest revenue lever post-NI acquisition.</p>
+  </section>
+
+  <section>
+    <h2>The Service: AI Sound Discovery</h2>
+    <p>Producers describe what they want; the agent finds it. Across every library they own.</p>
+
+    <div class="demo-box">
+<span class="meta"># In the producer's DAW or browser</span>
+<span class="you">›</span> warm analog pad, slow attack, a bit darker than Strobe2's "Movement"
+<span class="agent">→</span> 7 matches across Komplete + Plugin Alliance:
+  1. Massive X · "Distant Choir" · 92% match
+  2. Reaktor 6 · "Velvet Drift" · 89% match
+  3. Plugin Alliance bx_oberhausen · "Slow Mass" · 84% match
+  ...
+<span class="meta"># Audition any in-context. One click loads it into the project.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Capability</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Natural-language search</td><td>"Darker", "more analog", "fits this drill beat" — works the way producers actually describe sound</td></tr>
+          <tr><td>Audio-aware matching</td><td>Drop in a reference clip — agent finds presets that match its character</td></tr>
+          <tr><td>DAW-context aware</td><td>Reads tempo, key, mood of current project; ranks accordingly</td></tr>
+          <tr><td>Cross-library</td><td>Single search across Komplete + Plugin Alliance + Brainworx + future additions</td></tr>
+          <tr><td>Personal memory</td><td>Learns each producer's taste over time; surfaces library they've never opened</td></tr>
+          <tr><td>One-click load</td><td>From search result → instrument loaded in DAW, ready to play</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why InMusic Wins</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Asset</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Komplete activation rate</td><td>From <strong>~5% library use</strong> to <strong class="accent">30%+</strong> — every subscription delivers more felt value</td></tr>
+          <tr><td>Renewal driver</td><td>Producers who actively use their library renew. <strong>Renewal is the core revenue line.</strong></td></tr>
+          <tr><td>Cross-brand integration</td><td>Single agent surfaces NI + Plugin Alliance + Brainworx — turns the conglomerate into a unified product</td></tr>
+          <tr><td>Differentiation vs Splice / Loopcloud</td><td>They sell sample subscriptions. You own preset libraries. AI discovery is the bridge.</td></tr>
+          <tr><td>First-mover position</td><td>No major DAW or library vendor has shipped natural-language preset discovery yet — window is open</td></tr>
+          <tr><td>Brand repositioning</td><td>"Komplete with AI" — repositions library as living creative partner, not static archive</td></tr>
+          <tr><td>Marketing narrative</td><td>"AI for the producer's workflow, not for replacing them" — defensible vs Suno/Udio anxiety</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Business Model — Three Options</h2>
+    <p>Pilot is structured as a free proof-of-concept. Post-pilot, we propose three structures for InMusic to choose from:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Mechanic</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bundled into Komplete</strong></td><td>Included free in standard subscription, OR upsell to a premium tier</td><td>Maximum reach + renewal lift; lowest friction</td></tr>
+          <tr><td><strong>Standalone product</strong></td><td>Sold via InMusic distribution; rev share with MusicAI Lab</td><td>Higher per-user value; opt-in by power users</td></tr>
+          <tr><td><strong>Per-user license</strong></td><td>Flat per-active-user fee; InMusic absorbs cost into existing pricing</td><td>Predictable cost; treats AI as infra</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="label">Pilot Pricing</span>
+      <p><strong>Free during the 90-day pilot.</strong> Final business model decided based on usage and renewal-impact data, not committed upfront.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>90-Day Pilot</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td><strong>Day 0–30</strong></td><td>Integrate against Komplete metadata + audio. Beta to ~1,000 producers (mix of active + churn-risk segments). Weekly shipping cycle.</td></tr>
+          <tr><td><strong>Day 30–60</strong></td><td>Expand to 10,000 producers. A/B against control. Refine matching against real usage signals.</td></tr>
+          <tr><td><strong>Day 60–90</strong></td><td>Results review → decision on integration shape (bundled / standalone / licensed) and rollout plan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Success Metrics</h3>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>Time-to-find-preset</td><td class="num"><strong class="accent">–70%</strong> vs current browser</td></tr>
+          <tr><td>Net-new presets opened per user</td><td class="num"><strong class="accent">+30%</strong> vs control</td></tr>
+          <tr><td>User satisfaction (CSAT)</td><td class="num"><strong>≥ 8.5/10</strong></td></tr>
+          <tr><td>Komplete renewal lift (delta vs control)</td><td class="num"><strong class="accent">Measurable +5–15%</strong></td></tr>
+          <tr><td>DAU/WAU among agent users</td><td class="num"><strong>≥ 40%</strong> (high-engagement product)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What MusicAI Lab Brings</h2>
+    <ul>
+      <li><strong>Working agent prototype</strong> — natural-language search across a sample preset library, with reasoning and audio-aware matching. Ready to demo.</li>
+      <li><strong>Built on Claude Opus 4.7</strong> — strongest available reasoning model for music semantics</li>
+      <li><strong>Music industry context</strong> — operator background (SOUNDRAW BD, Tokyo); deep familiarity with producer workflows and the post-NI integration moment</li>
+      <li><strong>Bilingual JP/EN ops</strong> — natural fit for InMusic's growing Asian market presence</li>
+      <li><strong>Speed</strong> — 90-day integration timeline; weekly shipping cadence</li>
+      <li><strong>Aligned incentive</strong> — our success ties directly to your renewal metric</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What We Ask From InMusic</h2>
+    <ul>
+      <li>API / SDK access to Komplete preset metadata and audio for the pilot</li>
+      <li>Beta tester pool (~1,000 producers; mix of segments)</li>
+      <li>A decision-maker on the post-NI integration roadmap who can authorize a pilot</li>
+      <li>Co-marketing during pilot (light — beta announcement to selected user list)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why Now</h2>
+    <p>The post-NI acquisition window is the strategic moment. Three things converge:</p>
+    <ul>
+      <li><strong>NI's AI gap is your most urgent integration problem.</strong> Suno, Udio, Splice AI, and a wave of producer-AI tools have shifted attention away from owned libraries. AI music gen is a separate fight; AI <em>workflow</em> is a fight you can win first.</li>
+      <li><strong>InMusic prefers partnership over building from scratch.</strong> Acquiring NI itself is the strongest signal. AI discovery is the same logic — partner with operators who've already shipped, integrate fast, own the result.</li>
+      <li><strong>First-mover wins the producer-AI workflow category.</strong> No major DAW or library vendor has shipped natural-language preset discovery yet. The 6–12 month window is open.</li>
+    </ul>
+    <p>Komplete renewals are the load-bearing revenue line for the combined entity. <em>Activating the library is the highest-leverage thing you can ship in the next 12 months.</em></p>
+  </section>
+
+  <div class="cta-block">
+    <h2>Next Step</h2>
+    <p>30-min call. <strong>Working prototype demo on day 1</strong> — natural-language search across a sample preset library, with audio matching and reasoning. After the demo, open conversation about partnership shape, integration scope, and timing.</p>
+    <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=InMusic%20%C3%97%20MusicAI%20Lab%20%E2%80%94%20AI%20Sound%20Discovery%20for%20Komplete">Book a 30-min call</a>
+  </div>
+
+  <footer>
+    <div>
+      <span class="confidential">Confidential</span> · For InMusic only · Please do not share externally
+    </div>
+    <div>yoshi@soundraw.co.jp</div>
+  </footer>
+
+</div>
+</body>
+</html>

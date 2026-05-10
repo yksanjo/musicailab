@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#07020a">
+<meta name="referrer" content="no-referrer">
+<title>Starbase Sync × MusicAI Lab — Partnership Proposal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2307020a'/%3E%3Ctext x='50' y='66' font-family='monospace' font-size='62' font-weight='900' text-anchor='middle' fill='%23ff2bd9'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #07020a; color: #f4ecff;
+  font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","JetBrains Mono","SF Mono",ui-monospace,Menlo,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 0%, #1a0628 0%, #07020a 55%, #000 100%);
+  line-height: 1.7;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay; z-index: 1;
+}
+::selection { background: #ff2bd9; color: #fff; }
+a { color: #ff2bd9; text-decoration: none; border-bottom: 1px dotted rgba(255,43,217,.5); transition: color .2s, border-color .2s; }
+a:hover { color: #fff; border-bottom-color: #fff; }
+.wrap { max-width: 880px; margin: 0 auto; padding: clamp(28px,5vw,56px) clamp(20px,5vw,48px) 80px; position: relative; z-index: 2; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(40px,6vw,64px); font-size: 12px; letter-spacing: .04em; color: #9c8aae; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #cbb6dd; text-transform: uppercase; letter-spacing: .12em; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ff2bd9; box-shadow: 0 0 12px #ff2bd9; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.92)} }
+.lang-toggle { display: flex; gap: 2px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 3px; }
+.lang-toggle button { background: transparent; color: #9c8aae; border: none; padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: all .2s; }
+.lang-toggle button.active { background: #ff2bd9; color: #07020a; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: #9c8aae; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content:""; width:24px; height:1px; background:#ff2bd9; display:inline-block; }
+h1 { font-size: clamp(28px,4.5vw,44px); line-height: 1.2; margin: 0 0 22px; font-weight: 800; letter-spacing: -.015em; color: #fff; }
+h1 .accent { color: #ff2bd9; }
+.lede { font-size: clamp(15px,1.7vw,18px); color: #d8c8e8; line-height: 1.7; margin: 0 0 12px; max-width: 720px; }
+.lede strong { color: #fff; font-weight: 700; }
+.lede em { color: #ff2bd9; font-style: normal; font-weight: 600; }
+section { margin-top: clamp(48px,7vw,80px); }
+h2 { font-size: clamp(20px,2.4vw,26px); margin: 0 0 18px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+h3 { font-size: 14px; margin: 28px 0 10px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .1em; }
+p { margin: 0 0 14px; color: #d8c8e8; }
+strong { color: #fff; font-weight: 700; }
+.accent { color: #ff2bd9; }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+th, td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; vertical-align: top; }
+th { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #9c8aae; font-weight: 700; border-bottom-color: rgba(255,255,255,.15); }
+td { color: #e0d5ec; }
+td strong { color: #fff; font-weight: 700; }
+tr.total td { border-bottom: none; padding-top: 18px; }
+tr.total td strong { color: #ff2bd9; font-size: 15px; }
+.num { font-family: "JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace; font-variant-numeric: tabular-nums; }
+ul, ol { padding-left: 20px; margin: 0 0 14px; }
+li { color: #d8c8e8; margin-bottom: 8px; }
+li strong { color: #fff; }
+.callout { background: linear-gradient(135deg, rgba(255,43,217,.08), rgba(43,207,255,.04)); border: 1px solid rgba(255,43,217,.2); border-radius: 14px; padding: clamp(20px,3vw,28px); margin: 24px 0; font-size: 14.5px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout .label { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #ff2bd9; font-weight: 800; margin-bottom: 8px; }
+.cta-block { margin-top: clamp(48px,7vw,80px); padding: clamp(28px,4vw,40px); background: linear-gradient(135deg, rgba(255,43,217,.12), rgba(157,107,255,.06)); border: 1px solid rgba(255,43,217,.28); border-radius: 18px; }
+.cta-block h2 { margin-top: 0; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; background: #ff2bd9; color: #07020a !important; border: none !important; border-bottom: none !important; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; padding: 14px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s; margin-top: 8px; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(255,43,217,.5); color: #07020a !important; }
+.cta-btn::after { content: "→"; font-size: 16px; }
+footer { margin-top: clamp(48px,7vw,80px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; color: #7a6989; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; letter-spacing: .04em; }
+footer a { color: #9c8aae; border-bottom-color: rgba(156,138,174,.3); }
+footer .confidential { color: #ff2bd9; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+.lang-block-en { display: none; }
+body.lang-en .lang-block-ja { display: none; }
+body.lang-en .lang-block-en { display: block; }
+@media (max-width: 600px) {
+  th, td { padding: 10px 8px; font-size: 13px; }
+  .topbar { gap: 12px; }
+  .brand-text { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="brand-text">Yoshi Kondo · MusicAI Lab</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang="ja" class="active" aria-pressed="true">日本語</button>
+      <button data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <!-- ============ JAPANESE ============ -->
+  <div class="lang-block-ja">
+
+    <header>
+      <div class="eyebrow">Starbase × MusicAI Lab / 共同事業ご提案</div>
+      <h1>ロスターと提携レーベルのカタログを、<br><span class="accent">シンク収益</span>に。</h1>
+      <p class="lede"><strong>Starbase Sync × MusicAI Lab</strong> — Starbase 様がマネジメントするアーティストと、提携されているインディーレーベルに対し、「シンクアクティベーション」という新たな収益機会を提供する共同事業のご提案です。</p>
+      <p class="lede">Starbase 様は <em>関係性とブランド需要</em> を、MusicAI Lab は <em>AIエージェントとオペレーション</em> を持ち寄り、内製BDをスケールさせずに、ロスターと提携レーベルの楽曲をシンク市場に届けます。</p>
+      <p class="lede">送信前は必ず Starbase 様のチームが承認。エージェントが独断で送信することはありません。</p>
+    </header>
+
+    <section>
+      <h2>機会の構造</h2>
+      <p>業界全体で、インディーアーティストやレーベルのカタログのうち、シンク用途で実際にピッチされた経験のある楽曲は <strong>20%未満</strong>と推定されています。Starbase 様のロスター、そして提携されているインディーレーベルにも同じ構造があります。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>側面</th><th>現状</th></tr></thead>
+          <tbody>
+            <tr><td>需要側</td><td>JP/グローバルのスーパーバイザー、広告代理店、ブランドが <strong>常時インディー楽曲を捜索</strong></td></tr>
+            <tr><td>供給側</td><td>Starbase ロスター ＋ 提携インディーレーベルのカタログ — その大半が未活用</td></tr>
+            <tr><td>ボトルネック</td><td>マッチング・ピッチ作成・量のスケール — 人手では物理的に不可能</td></tr>
+            <tr><td>従来の解</td><td>BD の内製採用 — 高コスト、線形スケール、人材不足</td></tr>
+            <tr><td>新しい解</td><td><strong class="accent">AIエージェント × Starbase の関係性</strong> = 採用なしでスケール</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>共同事業の構造</h2>
+      <p>共同ブランド「<strong>Starbase Sync × MusicAI Lab</strong>」で運営する、シンクアクティベーションサービス。Starbase 様のロスターアーティストと提携インディーレーベルが対象です。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>役割</th><th>Starbase</th><th>MusicAI Lab</th></tr></thead>
+          <tbody>
+            <tr><td>関係性</td><td>ロスター・提携レーベル・ブランド需要</td><td>—</td></tr>
+            <tr><td>テクノロジー</td><td>—</td><td>AIエージェント、ピッチ生成、ワンシート</td></tr>
+            <tr><td>運営</td><td>最終承認・送信・交渉・契約</td><td>案件発見・マッチング・ドラフト</td></tr>
+            <tr><td>ブランディング</td><td colspan="2">共同ブランド「Starbase Sync × MusicAI Lab」</td></tr>
+            <tr><td>言語</td><td>JP マーケット主導</td><td>JP/EN バイリンガル運用</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="label">Human-in-the-Loop</span>
+        <p>エージェントは <strong>案件発見・マッチング・ピッチドラフト</strong> までを担当。<strong>送信・交渉・契約・アーティストとの関係性</strong> は常に Starbase 様のチームが保持します。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Starbase にとってのメリット</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>アセット</th><th>バリュー</th></tr></thead>
+          <tbody>
+            <tr><td>新規収益ストリーム</td><td>ロスター・提携レーベルからのシンク成約フィーの <strong class="accent">レベニューシェア</strong></td></tr>
+            <tr><td>ロスターへの新たな価値</td><td>「マネジメント＋シンク収益化」という差別化 — 競合エージェンシーとの明確な違い</td></tr>
+            <tr><td>提携レーベル網の拡張</td><td>同じエンジンで提携レーベルにもサービス提供 — Starbase が「ハブ」になる</td></tr>
+            <tr><td>アーティスト継続率</td><td>シンク収益のあるアーティストは離れにくい — リテンション直接強化</td></tr>
+            <tr><td>採用不要</td><td>内製BDをスケールさせずに案件処理量を <strong class="accent">5〜10倍</strong></td></tr>
+            <tr><td>ブランド強化</td><td>「Starbase は能動的にアーティストの収益を作る」というポジショニング</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>収益モデル（提案）</h2>
+      <p>パイロット期間中はシンプルなレベニューシェアを推奨。Starbase 様は初期投資ゼロ、成果ベースの構造です。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>分配先</th><th class="num">割合</th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td>アーティスト ／ レーベル</td><td class="num"><strong>60%</strong></td><td>シンク収益が直接還元 — リテンションドライバー</td></tr>
+            <tr><td>Starbase（共同運営者）</td><td class="num"><strong class="accent">25%</strong></td><td>関係性・ブランド・最終承認の対価</td></tr>
+            <tr><td>MusicAI Lab</td><td class="num"><strong>15%</strong></td><td>エージェント運用・ドラフト・ワンシート</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>※ 配分はパイロット結果を踏まえて調整可能。スケール時には月額プラットフォームフィー（運用コスト相当）の導入も検討対象です。</p>
+    </section>
+
+    <section>
+      <h2>90日間のパイロット</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Day 0–30</strong></td><td>5〜10名のロスターアーティスト ＋ 1〜2社の提携レーベルをオンボード。カタログ取り込み、エージェント稼働開始。</td></tr>
+            <tr><td><strong>Day 30–60</strong></td><td>初期ピッチ送信、最初の成約を狙う。マッチング精度をチューニング。</td></tr>
+            <tr><td><strong>Day 60–90</strong></td><td>結果評価 → 本格展開（ロスター全体・提携レーベル網への拡大）の意思決定。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>12ヶ月の保守的予測</h2>
+      <p>パイロット成功後、フル展開時の年間予測（保守的試算）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目</th><th class="num">数値</th></tr></thead>
+          <tbody>
+            <tr><td>対象アーティスト ／ レーベル</td><td class="num">30 ロスター ＋ 5 提携レーベル（約 100名）</td></tr>
+            <tr><td>運用カタログ規模</td><td class="num">約 2,000 楽曲</td></tr>
+            <tr><td>成約数（保守的）</td><td class="num">50件以上</td></tr>
+            <tr><td>平均プレースメントフィー</td><td class="num">$5,000</td></tr>
+            <tr><td>プレースメント総額</td><td class="num">$250,000</td></tr>
+            <tr><td>Starbase 取り分（25%）</td><td class="num"><strong class="accent">$62,500 新規収益</strong></td></tr>
+            <tr><td>アーティスト ／ レーベル取り分（60%）</td><td class="num">$150,000（リテンション強化）</td></tr>
+            <tr class="total"><td><strong>Starbase 側の初期投資</strong></td><td class="num"><strong>¥0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>※ 保守的試算。マッチング精度・関係性活用の度合いによっては 2〜5倍のレンジも現実的です。</p>
+    </section>
+
+    <section>
+      <h2>お願いしたいこと</h2>
+      <ul>
+        <li>パイロットに参加する <strong>5〜10名のロスターアーティスト</strong> ＋ <strong>1〜2社の提携インディーレーベル</strong> へのご紹介・参加同意</li>
+        <li>「<strong>Starbase Sync × MusicAI Lab</strong>」共同ブランドの使用許諾</li>
+        <li>パイロット期間中、週30分の運営レビュー</li>
+        <li>パイロット後、リファレンスとしての使用許諾</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>なぜ今か</h2>
+      <p>シンク市場は拡大しており、特にインディー楽曲への需要は急増しています。一方、AIマッチング技術は実用レベルに到達。<strong>音楽業界に密着した運営者</strong>と <strong>強いカタログ網</strong>を持つプレイヤーが組めば、JP creative-led boutique segment で先行者優位を取れる窓が開いています。</p>
+      <p>Starbase 様にはアーティストと提携レーベルとの深い関係性、ブランドサイドへのアクセスがあります。MusicAI Lab には AI エージェント基盤、JP/EN バイリンガル運用、音楽業界経験（SOUNDRAW BD）があります。<em>共同で組むことが、両者にとって最も強い形</em>です。</p>
+    </section>
+
+    <div class="cta-block">
+      <h2>次のステップ</h2>
+      <p>今週中に30分のお打ち合わせを。<strong>動くプロトタイプ</strong>をお持ちし、Starbase ロスターの数曲で実際の案件マッチング → ピッチ生成をライブでお見せします。その上で、共同事業の枠組みについて率直に対話させていただければ。</p>
+      <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=Starbase%20Sync%20%C3%97%20MusicAI%20Lab%20%E2%80%94%20%E5%85%B1%E5%90%8C%E4%BA%8B%E6%A5%AD%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">30分のお打ち合わせを依頼する</a>
+    </div>
+
+  </div><!-- /lang-block-ja -->
+
+  <!-- ============ ENGLISH ============ -->
+  <div class="lang-block-en">
+
+    <header>
+      <div class="eyebrow">Starbase × MusicAI Lab / Joint Partnership Proposal</div>
+      <h1>Turn your roster's and partner labels' catalogs into <span class="accent">sync revenue</span>.</h1>
+      <p class="lede"><strong>Starbase Sync × MusicAI Lab</strong> — A co-branded partnership offering sync activation as a new revenue stream for the artists Starbase manages <em>and</em> the indie labels you partner with.</p>
+      <p class="lede">Starbase brings <em>relationships and brand demand</em>. MusicAI Lab brings the <em>AI agent and operations</em>. Together: scale sync activation across your network — without scaling internal BD.</p>
+      <p class="lede">Every pitch is approved by your team before sending. The agent never sends autonomously.</p>
+    </header>
+
+    <section>
+      <h2>The Opportunity</h2>
+      <p>Across the industry, less than <strong>20% of indie catalog</strong> has ever been pitched for sync. The same is true of Starbase's roster and the indie labels you partner with — most of those catalogs are dormant.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>Today</th></tr></thead>
+          <tbody>
+            <tr><td>Demand side</td><td>JP + global supervisors, agencies, brands <strong>always searching for indie tracks</strong></td></tr>
+            <tr><td>Supply side</td><td>Starbase roster + partner indie label catalogs — most untapped</td></tr>
+            <tr><td>Bottleneck</td><td>Matching, drafting, volume — physically impossible by hand</td></tr>
+            <tr><td>Old solution</td><td>Hire more BD — expensive, linear scaling, talent scarce</td></tr>
+            <tr><td>New solution</td><td><strong class="accent">AI agent × Starbase relationships</strong> = scale without hiring</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Joint Service</h2>
+      <p>A co-branded sync activation service operated as "<strong>Starbase Sync × MusicAI Lab</strong>", offered to Starbase's roster artists and the partner indie labels in your network.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Starbase</th><th>MusicAI Lab</th></tr></thead>
+          <tbody>
+            <tr><td>Relationships</td><td>Roster, partner labels, brand demand</td><td>—</td></tr>
+            <tr><td>Technology</td><td>—</td><td>AI agent, pitch drafting, one-sheets</td></tr>
+            <tr><td>Operations</td><td>Final approval, send, negotiation, contracts</td><td>Brief discovery, matching, drafting</td></tr>
+            <tr><td>Branding</td><td colspan="2">Co-branded "Starbase Sync × MusicAI Lab"</td></tr>
+            <tr><td>Languages</td><td>JP-market led</td><td>JP/EN bilingual operations</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="label">Human-in-the-Loop</span>
+        <p>The agent handles <strong>discovery, matching, and pitch drafting</strong>. <strong>Approval, sending, negotiation, contracts, and the artist relationship</strong> always sit with the Starbase team.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why This Wins For Starbase</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>New revenue stream</td><td><strong class="accent">Rev share</strong> on sync placement fees from roster and partner labels</td></tr>
+            <tr><td>New value to roster</td><td>"Management + sync revenue" — a clear differentiator vs other agencies</td></tr>
+            <tr><td>Partner-label network expansion</td><td>Same engine extends to indie labels — Starbase becomes the hub</td></tr>
+            <tr><td>Artist retention</td><td>Artists earning sync revenue have far higher retention</td></tr>
+            <tr><td>No hiring required</td><td>Scale pitch volume <strong class="accent">5–10×</strong> without growing internal BD</td></tr>
+            <tr><td>Brand reinforcement</td><td>"Starbase actively builds artist revenue" — not just management</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Revenue Model (Proposed)</h2>
+      <p>Simple revenue share during the pilot. Zero upfront cost, performance-based for Starbase.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Recipient</th><th class="num">Share</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>Artist / Label</td><td class="num"><strong>60%</strong></td><td>Sync revenue flows directly back — retention driver</td></tr>
+            <tr><td>Starbase (co-operator)</td><td class="num"><strong class="accent">25%</strong></td><td>Relationships, brand, final approval</td></tr>
+            <tr><td>MusicAI Lab</td><td class="num"><strong>15%</strong></td><td>Agent operations, drafting, one-sheets</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Splits adjustable based on pilot results. At scale, an optional monthly platform fee (covering ops costs) can be considered.</p>
+    </section>
+
+    <section>
+      <h2>90-Day Pilot</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Day 0–30</strong></td><td>Onboard 5–10 roster artists + 1–2 partner labels. Catalog ingestion, agent goes live.</td></tr>
+            <tr><td><strong>Day 30–60</strong></td><td>First pitches sent, target initial closes. Tune matching accuracy.</td></tr>
+            <tr><td><strong>Day 60–90</strong></td><td>Evaluate results → decision on full rollout (whole roster + partner network).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Conservative 12-Month Projection</h2>
+      <p>Annual projection at full rollout (conservative):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th class="num">Number</th></tr></thead>
+          <tbody>
+            <tr><td>Active artists / labels</td><td class="num">30 roster + 5 partner labels (~100 artists)</td></tr>
+            <tr><td>Catalog under management</td><td class="num">~2,000 tracks</td></tr>
+            <tr><td>Closed placements (conservative)</td><td class="num">50+</td></tr>
+            <tr><td>Average placement fee</td><td class="num">$5,000</td></tr>
+            <tr><td>Total annual placement value</td><td class="num">$250,000</td></tr>
+            <tr><td>Starbase share (25%)</td><td class="num"><strong class="accent">$62,500 new revenue</strong></td></tr>
+            <tr><td>Artist / Label share (60%)</td><td class="num">$150,000 (retention driver)</td></tr>
+            <tr class="total"><td><strong>Starbase upfront investment</strong></td><td class="num"><strong>¥0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Conservative estimates. With strong matching accuracy and relationship leverage, 2–5× upside is realistic.</p>
+    </section>
+
+    <section>
+      <h2>What We Ask</h2>
+      <ul>
+        <li>Introduction to <strong>5–10 roster artists</strong> + <strong>1–2 partner indie labels</strong> for pilot opt-in</li>
+        <li>Permission to use the "<strong>Starbase Sync × MusicAI Lab</strong>" co-brand</li>
+        <li>30 min/week operations review during pilot</li>
+        <li>Reference rights post-pilot</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why Now</h2>
+      <p>The sync market is expanding, with sharply rising demand for indie tracks. AI matching has reached production quality. <strong>Operators with deep music industry context</strong> and <strong>strong catalog networks</strong> have a window to take first-mover position in the JP creative-led boutique segment.</p>
+      <p>Starbase has deep artist and label relationships, plus brand-side access. MusicAI Lab has the agent infrastructure, JP/EN bilingual operations, and music industry context (SOUNDRAW BD). <em>Together is the strongest possible structure for both.</em></p>
+    </section>
+
+    <div class="cta-block">
+      <h2>Next Step</h2>
+      <p>30-min call this week. <strong>Working prototype on day 1</strong> — I'll demo brief matching → pitch generation live with a few roster tracks. Then let's have an open conversation about the partnership structure.</p>
+      <a class="cta-btn" href="mailto:yoshi@soundraw.co.jp?subject=Starbase%20Sync%20%C3%97%20MusicAI%20Lab%20%E2%80%94%20Partnership%20inquiry">Book a 30-min call</a>
+    </div>
+
+  </div><!-- /lang-block-en -->
+
+  <footer>
+    <div>
+      <span class="confidential">Confidential</span> · For Starbase only · 他社への共有はご遠慮ください
+    </div>
+    <div>yoshi@soundraw.co.jp</div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.lang-toggle button');
+    const setLang = (lang) => {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.documentElement.setAttribute('lang', lang);
+      buttons.forEach(b => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  })();
+</script>
+
+</body>
+</html>
