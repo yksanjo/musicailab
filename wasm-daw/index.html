@@ -150,9 +150,9 @@ footer p.note { margin-top:18px; font-size:13px; }
 <section class="how">
   <h2>How it works</h2>
   <p>The audio engine is pure Rust with zero dependencies, compiled to WebAssembly and driven from an AudioWorklet, so mixing runs on the audio thread, not the UI thread. Rust was the choice for a boring reason: no garbage collector, so nothing pauses the audio thread mid-buffer. The engine's <span class="mono">process()</span> never touches the allocator, and there's a test in the repo that proves it.</p>
-  <div class="diagram">drop files ──▶ decode + resample ──▶ AudioWorklet ──▶ Rust engine (WASM, SIMD)
-                                       mix tracks, playhead ──▶ output
-mic ────────▶ recorder worklet (pooled buffers) ──▶ new track, latency-compensated</div>
+  <div class="diagram">drop files ─▶ decode + resample ─▶ AudioWorklet ─▶ Rust engine
+mic ────────▶ recorder worklet ──▶ new track (latency-compensated)
+                                     engine: mix, playhead ─▶ output</div>
   <div class="snippet">// crates/engine/tests/no_alloc.rs
 // proves process() and apply() never touch the allocator</div>
   <p>Files are decoded on the main thread, resampled by a 32-tap windowed-sinc in Rust if needed, and moved into the worklet as transferred buffers, not copies.</p>
