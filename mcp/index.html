@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuicQue: open music licensing for AI assistants | Music AI Lab</title>
+<meta name="description" content="QuicQue is an open-source MCP server in Rust that lets a filmmaker's AI assistant find independent music, quote licence prices and file a licence request." />
+<style>
+  :root { --bg:#0d0f12; --panel:#161a20; --ink:#e8eaed; --dim:#9aa3ad; --line:#262c35; --accent:#e8b44a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.65; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 24px; }
+  header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+  .brand { font-size:14px; letter-spacing:.35em; color:var(--accent); font-weight:600; }
+  h1 { font-size:clamp(28px,5vw,44px); line-height:1.2; margin-top:16px; font-weight:700; }
+  .lede { color:var(--dim); font-size:18px; margin-top:16px; max-width:640px; }
+  section { padding:48px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; font-weight:600; }
+  .tool { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:16px; }
+  .tool h3 { font-size:19px; margin-bottom:6px; }
+  .tool .tag { font-size:12px; color:var(--dim); letter-spacing:.05em; }
+  .tool p { color:var(--dim); margin-top:10px; font-size:15px; }
+  .tool .links { margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; }
+  a.btn { display:inline-block; padding:8px 16px; border-radius:8px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:14px; }
+  a.btn.primary { background:var(--accent); border-color:var(--accent); color:#14100a; font-weight:600; }
+  .hero-video { margin-top:36px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; line-height:0; }
+  .hero-video video { width:100%; height:auto; }
+  a.btn:hover { filter:brightness(1.1); }
+  .soon { font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:20px; padding:2px 10px; }
+  p.body { color:var(--dim); max-width:640px; margin-bottom:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .grid2 { grid-template-columns:1fr; } }
+  footer { padding:40px 0 64px; color:var(--dim); font-size:14px; }
+  footer a { color:var(--ink); }
+  .jp { color:var(--dim); }
+  .jp h2 { color:var(--accent); }
+  ul.contact { list-style:none; display:flex; gap:20px; flex-wrap:wrap; }
+  ul.contact a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">MUSIC AI LAB</div>
+  <h1>MCP: QuicQue</h1>
+  <p class="lede">AI assistants can do more than chat. MCP (Model Context Protocol) is the open standard that lets an assistant like Claude, ChatGPT or Cursor use real tools. Music AI Lab builds those tools for music.</p>
+</header>
+
+<section>
+  <h2>QuicQue</h2>
+  <p class="body">QuicQue is the first one: an open music-licensing layer for independent film. A filmmaker asks their own AI assistant "find music for this scene." QuicQue suggests tracks from independent human composers, quotes clear licence prices, and creates the licence request. Composers join the same way: "add my tracks to QuicQue."</p>
+  <div class="tool">
+    <h3>Free to use</h3><p>A 7.5% fee applies only when a licence is paid, and comes out of the composer's price.</p>
+  </div>
+  <div class="tool">
+    <h3>Lightweight</h3><p>Stores an index (composers, tags, prices, licences). Audio stays on the composer's own SoundCloud, Bandcamp or file links.</p>
+  </div>
+  <div class="tool">
+    <h3>No pay-to-pitch</h3><p>Composers never pay to be listed.</p>
+  </div>
+  <p class="body">Licence tiers: festival (2 years), indie (perpetual, adds streaming/VOD, online, limited theatrical, trailers), broadcast (adds TV, major streaming, in-context ads). Upgrade later by paying the difference.</p>
+</section>
+
+<section>
+  <h2>How to use it</h2>
+  <p class="body"><strong>Filmmakers:</strong> connect QuicQue to your assistant and describe the scene, for example "suggest music for a night drive, tense, under $200." It ranks tracks with reasons, quotes the licence, and files the request once you agree to price and terms.</p>
+  <p class="body"><strong>Composers:</strong> tell your assistant "add my tracks to QuicQue." It walks you through profile, track metadata and prices, and asks you to confirm you control the rights before anything is listed.</p>
+  <p class="body"><strong>Run it yourself:</strong> <code>cargo build --release</code>, then <code>python3 tests/smoke_test.py</code> (36 checks). Add it to Claude Desktop or any MCP client with a short config pointing at the quicque binary.</p>
+  <div class="links" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+    <a class="btn primary" href="https://github.com/yksanjo/quicque">Source on GitHub</a>
+  </div>
+</section>
+
+<section>
+  <h2>Status: starter build</h2>
+  <p class="body">Protocol, nine tools, matching, pricing, rights checks and persistence work. Still to come: shared hosted catalogue, direct composer payments, AI-music provider integration, identity checks. The licence text is a draft: have an IP lawyer review it before real money moves.</p>
+</section>
+
+<section>
+  <h2>Try it with Instinct</h2>
+  <p class="body">Music AI Lab runs with an AI assistant called Instinct, which is invite-only early access. I keep a limited batch of invites for readers of this page.</p>
+  <div class="links" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 14px">
+    <a class="btn primary" href="https://tap.instinct.com/s/musicailab-instinct-demo">Claim an invite</a>
+  </div>
+  <p class="body">Open the link and sign in with your phone number. If Instinct is at capacity, the link puts you on the waitlist instead.</p>
+</section>
+
+<footer>
+  <a href="/advisory/">Back to Music AI Lab</a> &middot; <a href="mailto:yoshi@musicailab.com">yoshi@musicailab.com</a>
+</footer>
+
+</div>
+</body>
+</html>
