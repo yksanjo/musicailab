@@ -87,9 +87,10 @@ footer { padding:40px 0 64px; font-size:14px; opacity:.7; text-align:center; }
 footer .cols { display:flex; gap:28px; flex-wrap:wrap; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:.12em; }
 footer p.note { margin-top:18px; font-size:13px; }
 footer a { border-bottom:1px solid rgba(255,255,255,.3); }
-.rise { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
-.rise.in { opacity:1; transform:none; }
+.js .rise { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.js .rise.in { opacity:1; transform:none; }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -199,8 +200,15 @@ assert_eq!(EVENTS.load(Ordering::SeqCst), 0, "allocator used on the audio path")
   <p class="note">Release notes: <a href="https://github.com/yksanjo/wasm-daw/blob/main/CHANGELOG.md">watch the commit log</a> or star the repo on GitHub.</p>
 </footer></div>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rise'));
+  function show(e){e.classList.add('in');}
+  function all(){els.forEach(show);}
+  if(!('IntersectionObserver' in window)){all();return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.01,rootMargin:'0px 0px 8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(all,2500);
+})();
 </script>
 </body>
 </html>
