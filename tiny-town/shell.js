@@ -42,7 +42,7 @@ function finish(e, v) {
 let heartsN = "", tagEls = {}; const R = 2 * Math.PI * 56;
 const anim = (el, cl) => { el.classList.remove(cl); void el.offsetWidth; el.classList.add(cl); };
 const H = {
-  ready() { ready = true; clearTimeout(watch); $("load").classList.add("hide"); const h = want || C.games.find(g => "#" + g.id === location.hash)?.id; want = null; if (h) play(h); },
+  ready() { ready = true; clearTimeout(watch); $("load").classList.add("hide"); const h = want || C.games.find(g => "#" + g.id === location.hash)?.id || window.FIRST; want = null; if (h) play(h); },
   // captions pop a few words at a time, in step with the scene
   say(a, v) { const e = $("say"), w = a.split(" "), g = []; clearTimeout(hudT.say); let c = []; for (const x of w) { c.push(x); if (c.length >= 4 || /[.!?:]"?$/.test(x) || c.join(" ").length > 17) { g.push(c.join(" ")); c = []; } } if (c.length) g.push(c.join(" ")); const total = g.join("").length, ms = Math.max(v * 1000, total * 48); let i = 0; const next = () => { e.innerHTML = ""; if (i >= g.length) return; const s = document.createElement("span"); s.textContent = g[i]; e.append(s); hudT.say = setTimeout(next, Math.max(430, ms * g[i].length / total)); i++; }; next(); },
   big(a) { $("big").textContent = a; $("big").style.fontSize = a.length > 11 ? "clamp(32px,5.6vh,50px)" : ""; anim($("big"), "go"); }, count(a) { $("count").textContent = a; if (a) anim($("count"), "go"); },
