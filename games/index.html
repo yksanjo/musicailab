@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Just One More | Music AI Arcade</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A cute makeover game that doesn't stay cute. $5, with four more games included. Try the mirror free in your browser.">
+<link rel="canonical" href="https://musicailab.com/games/">
+<meta property="og:title" content="Where would you stop?"><meta property="og:description" content="Just One More: a cute makeover game that doesn't stay cute. Try the mirror free.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://musicailab.com/games/">
+<meta property="og:image" content="https://musicailab.com/games/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Young;src:url(mirror/youngserif.woff2);font-display:swap}
+@font-face{font-family:Nun;src:url(mirror/nunito.woff2);font-display:swap}
+:root{color-scheme:light;--peach:#fbd9c8;--cream:#fffaf5;--ink:#3b2026;--hot:#c72b62;--night:#17110f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--peach);color:var(--ink);font:600 18px/1.5 Nun,system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2{font-family:Young,serif;font-weight:400;line-height:1.04;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--peach);padding:0 max(5vw,18px)}
+nav .in{display:flex;align-items:center;gap:24px;min-height:62px}nav a{text-decoration:none;padding:8px 0}nav a:first-child{margin-right:auto;font-family:Young,serif;font-weight:400;font-size:20px}
+.buy{display:inline-block;text-align:center;background:var(--hot);color:#fff;text-decoration:none;border-radius:12px;padding:14px 30px;font-size:21px}
+nav .buy{padding:8px 18px;font-size:17px}.buy:hover{background:#a81f4f}
+.hero{padding-top:clamp(18px,3vw,40px)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:30px 70px;align-items:center}
+h1{font-size:clamp(50px,8vw,100px);color:var(--hot)}.lead{font-size:clamp(20px,2.2vw,25px);line-height:1.35;margin:18px 0 26px;max-width:24em}
+.cost{margin-top:16px;max-width:27em}
+iframe{display:block;width:100%;aspect-ratio:43/62;border:0;border-radius:18px;background:var(--night)}
+h2{font-size:clamp(34px,4.6vw,56px)}
+.offer{background:var(--cream)}.offer .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 70px;align-items:start}
+.offer p{margin:16px 0 24px;max-width:26em}
+.big{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:center;padding-bottom:22px}.big img{width:100%;border-radius:10px;display:block}
+h3{font-family:Young,serif;font-weight:400;font-size:21px;line-height:1.15}.big h3{font-size:30px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px;border-top:2px solid #3b202626;padding-top:22px}
+.four div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}.four img{width:84px;border-radius:5px;display:block}
+.list p{margin:5px 0 0;font-size:16px;line-height:1.4}.runs{color:#8a3150}
+.film{background:var(--night);color:#f3e4d6}.film video{width:100%;display:block;border-radius:14px;margin-top:26px;aspect-ratio:16/9;background:#000}.film p{margin-top:14px}
+.free>.in>p{margin-top:12px}.free h3{margin:34px 0 14px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44vw),1fr));gap:22px 18px}
+.grid a{text-decoration:none;line-height:1.3;font-size:15px}.grid img{width:100%;aspect-ratio:315/250;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px}.grid b{display:block;font-size:17px;font-weight:600}.grid a:hover b{text-decoration:underline;text-underline-offset:3px}
+.ask{background:var(--cream)}.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 70px;margin-top:28px}.qs b{display:block;font:400 21px/1.3 Young,serif;margin-bottom:4px}
+footer{background:var(--night);color:#f3e4d6;padding:28px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 34px}
+@media(max-width:820px){.hero .in,.offer .in,.qs{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:minmax(0,1fr)}nav .in{gap:16px}nav a{white-space:nowrap;font-size:16px}nav a:first-child{font-size:17px}nav .buy{padding:8px 13px;font-size:16px}.lead{margin:12px 0 18px}h1{font-size:15vw}iframe{height:min(78svh,133vw);aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="in"><a href="/games/">Music AI Arcade</a><a href="#free">Free games</a><a class="buy" href="#buy">Buy for <span data-price></span></a></div></nav>
+<main>
+<header class="hero band"><div class="in">
+ <div><h1>Just One More</h1><p class="lead">A cute makeover game that doesn’t stay cute. You fix one thing. It feels good. Where would you stop?</p>
+ <a class="buy" data-buy>Buy for <span data-price></span></a>
+ <p class="cost">Four more games included. Just One More needs a Mac with Apple Silicon (M1 or later).</p></div>
+ <iframe src="mirror/" title="Try the mirror: a one-minute version to play here"></iframe>
+</div></header>
+<section class="offer band" id="buy"><div class="in">
+ <div><h2>One price. Five games.</h2><p>Pay <span data-price></span> once and they are all yours. No subscription, and nothing to buy inside the games.</p>
+ <a class="buy" data-buy>Buy for <span data-price></span></a>
+ <p>You pay through itch.io, and the download link comes by email. So you can buy on your phone and install on your computer later.</p></div>
+ <div class="list"><div class="big"><img src="jom.jpg" alt="The same face twice: bright and smooth on the left, dark and overdone on the right"><div><h3>Just One More</h3><p>32 treatments, from $45 ear tape to surgery. A good clinic, a cheap one, a back room, or your own two hands. Rent is due every week. Four endings, and one is a way out.</p><p class="runs">Mac</p></div></div>
+ <div class="four" id="four"></div></div>
+</div></section>
+<section class="film band" id="trailer"><div class="in"><h2>Watch the trailer</h2><video controls preload="none" playsinline poster="trailer.jpg" src="trailer.mp4"></video><p>42 seconds, with sound. Contains a jump scare, needles, flashes and body image themes.</p></div></section>
+<section class="free band" id="free"><div class="in"><h2>28 free games</h2><p>They play in your browser on itch.io. Nothing to install.</p><div id="shelves"></div></div></section>
+<section class="ask band"><div class="in"><h2>Before you buy</h2><div class="qs">
+ <p><b>Will it run on my computer?</b>Just One More, Nettlewick and Long Final need a Mac with Apple Silicon (M1 or later). Lucky 9 Deli and Hold Hallow Street run on Windows and Mac.</p>
+ <p><b>Why does my computer warn me?</b>The games aren’t registered with Apple or Microsoft. On a Mac, open the game once, then allow it in System Settings, under Privacy &amp; Security. On Windows, click More info, then Run anyway.</p>
+ <p><b>What should I know about Just One More?</b>It is horror about body image and addiction, with needles, infected wounds, distorted faces, sudden frights and flashes. The frights can be turned off. Nothing in it is medical advice.</p>
+ <p><b>How were they made?</b>In Blender and Rust, with the help of generative AI for code, art, sound and words.</p>
+</div></div></section>
+</main>
+<footer><div class="in"><span>Music AI Arcade, by Music AI Lab</span><a href="mailto:yoshi@musicailab.com">yoshi@musicailab.com</a><a href="/">Music tools</a><a href="https://yksanjo1.itch.io">itch.io</a></div></footer>
+<script src="games.js"></script>
+<script>
+{
+const itch=`https://${SHOP.user}.itch.io/`, all=s=>document.querySelectorAll(s);
+for(const e of all('[data-price]'))e.textContent=SHOP.price;
+for(const e of all('[data-buy]'))e.href=`${itch}${SHOP.page}/purchase`;
+document.getElementById('four').innerHTML=PAID.map(([id,name,text,runs])=>`<div><img src="${id}.jpg" alt=""><span><h3>${name}</h3><p>${text}</p><p class="runs">${runs}</p></span></div>`).join('');
+document.getElementById('shelves').innerHTML=Object.entries(FREE).map(([kind,ids])=>`<h3>${kind}</h3><div class="grid">${ids.map(id=>`<a href="${itch}${id}"><img loading="lazy" src="free/${id}.jpg" alt=""><b>${ABOUT[id][0]}</b>${ABOUT[id][1]}</a>`).join('')}</div>`).join('');
+}
+</script>
+<!-- Opens itch.io's payment window over this page. If it can't load, the buttons are still ordinary links. -->
+<script async src="https://static.itch.io/api.js" onload="for(const b of document.querySelectorAll('[data-buy]'))Itch.attachBuyButton(b,{user:SHOP.user,game:SHOP.page})"></script>
+</body></html>

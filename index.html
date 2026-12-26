@@ -76,6 +76,13 @@ ol.road li { counter-increment:step; background:rgba(255,255,255,.2); border-rad
 ol.road li::before { content:counter(step,decimal-leading-zero); position:absolute; left:24px; top:12px; font-family:Montserrat,sans-serif; font-weight:900; font-size:30px; }
 .mcpcard { max-width:860px; margin:0 auto; background:linear-gradient(180deg,rgba(246,183,43,.16),rgba(246,183,43,.05)); border:1px solid rgba(246,183,43,.35); border-radius:32px; padding:40px; text-align:center; }
 .mcpcard p { margin-bottom:14px; font-size:18px; }
+.arcade { background:#fbd9c8; color:#3b2026; }
+.arcade a { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:28px 56px; align-items:center; padding-top:56px; padding-bottom:56px; }
+.arcade img { width:100%; height:auto; border-radius:20px; display:block; }
+.arcade h2 { text-align:left; margin-bottom:14px; }
+.arcade p { max-width:36em; margin-bottom:22px; font-size:19px; }
+.arcade .btn { background:#c72b62; border-color:#c72b62; }
+@media (max-width:640px){ .arcade a { grid-template-columns:1fr; } }
 .about { text-align:center; }
 .about p { max-width:62ch; margin:0 auto 14px; font-size:18px; opacity:.9; }
 .about a { border-bottom:1px solid var(--amber); }
@@ -96,6 +103,7 @@ footer a { border-bottom:1px solid rgba(255,255,255,.3); }
 <header class="site"><div class="wrap">
   <a class="wordmark" href="/">wasm-daw</a>
   <nav class="top" aria-label="Main">
+    <a href="/games/">Games</a>
     <a href="/daw/">Demo</a>
     <a href="/mcp/">MCP: QuicQue</a>
     <a class="hide-m" href="https://github.com/yksanjo/wasm-daw">Source</a>
@@ -117,6 +125,11 @@ footer a { border-bottom:1px solid rgba(255,255,255,.3); }
   </div>
   <p class="videonote">Screen recording: three tracks dropped in (drums, bass, pad), playing back through the Rust engine at 48,000 Hz.</p>
 </div></section>
+
+<section class="arcade"><a class="wrap" href="/games/">
+  <img src="/games/jom.jpg" alt="" width="480" height="480">
+  <span><h2>We make games, too.</h2><p>Just One More is a cute makeover game that doesn’t stay cute. Try it free in your browser, along with 28 free games.</p><b class="btn">Open the arcade</b></span>
+</a></section>
 
 <section class="band amber"><div class="wrap">
   <div class="cards2">

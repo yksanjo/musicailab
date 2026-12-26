@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Just One More: the mirror</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A cute one-minute makeover. Where would you stop?">
+<style>
+@font-face{font-family:Young;src:url(youngserif.woff2);font-display:swap}
+@font-face{font-family:Nun;src:url(nunito.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#120d0b;color:#fff;font:600 16px/1.4 Nun,system-ui,sans-serif;overflow:hidden}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#m{position:relative;display:flex;flex-direction:column;background:var(--card);transition:background .9s;height:100%;max-width:75vh;max-width:75dvh;margin:auto;overflow:hidden;--card:#fffaf5;--ink:#4a2a2f;--hot:#d6336c}
+#m.dark{--card:#17110f;--ink:#f3e4d6;--hot:#e0302a}
+#pics{position:relative;flex:1;min-height:0;background:#e9b8a4;overflow:hidden}
+#m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;opacity:0;transition:opacity .9s}
+#m img.on{opacity:1}
+.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px}
+.top div,.low{background:var(--card);color:var(--ink);border-radius:12px;transition:background .9s,color .9s}
+.top div{padding:7px 13px;font-size:14px}.top b{display:block;font:400 24px/1.1 Young,serif;color:var(--hot)}
+.top div:last-child{text-align:right}
+.low{border-radius:0;padding:12px 16px 14px;text-align:center}
+.low p{font:400 21px/1.25 Young,serif;color:var(--hot);min-height:2.5em;margin:0;display:grid;place-items:center;text-wrap:balance}
+.low small{display:block;margin-top:10px;font-size:14px;line-height:1.35}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 8px}
+.two button,.go{border:0;border-radius:10px;background:var(--hot);color:#fff;padding:11px 8px;cursor:pointer;min-height:60px;line-height:1.25}
+.two button span{display:block;font-size:14px}
+.two button:hover,.go:hover{filter:brightness(1.1)}
+.stop{border:2px solid var(--ink);background:none;border-radius:10px;width:100%;min-height:46px;cursor:pointer}
+#end h1{font:400 32px/1.1 Young,serif;color:var(--hot);margin-bottom:8px;text-wrap:balance}
+#how{outline:0}
+#end p{font:inherit;color:inherit;min-height:0;margin-bottom:12px;display:block}
+.go{display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;min-height:54px;margin-bottom:8px}
+#end .two{margin:0}#end .two button{background:none;border:2px solid var(--ink);color:var(--ink);min-height:46px}
+[hidden]{display:none!important}
+@media(max-height:560px){.low p{min-height:0;font-size:18px}.low small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="m"><div id="pics"></div>
+<div class="top"><div>Money<b id="money"></b></div><div>Your score<b id="score"></b></div></div>
+<div class="low" id="play"><p id="line" aria-live="polite"></p><div class="two" id="picks"></div><button class="stop" id="stop">Stop here</button><small id="note">Gets dark: distorted faces, body image. No jump scares.</small></div>
+<div class="low" id="end" hidden><h1 id="how" tabindex="-1"></h1><p id="what"></p><a class="go" id="get" target="_top">Get the full game</a><div class="two"><button id="share">Share</button><button id="again">Start again</button></div>
+<small>If any of this feels like your own life, it has a name, body dysmorphic disorder, and it gets better with help. In the US, call or text 988 at any hour.</small></div>
+</main>
+<script>
+{
+// Where "Get the full game" goes. On itch.io this is still the page on musicailab.com.
+const SHOP='https://musicailab.com/games/';
+// Each step: what the mirror says, the score, then two things to buy: name, price, who does it.
+const STEPS=[
+ ['Good morning! New year, new you. Where shall we start?',41,['Whitening',450,'Aster Clinic'],['Botox',480,'Aster Clinic']],
+ ['Looking good! Your skin could be so clear.',52,['Laser resurfacing',2500,'Aster Clinic'],['Lip filler',750,'Aster Clinic']],
+ ['Your nose, from the side. Just a little.',66,['Liquid nose job',900,'Aster Clinic'],['Rhinoplasty',4900,'GlowBar']],
+ ['Feels good, doesn’t it?',78,['Cheek filler',750,'GlowBar'],['Chin filler',575,'GlowBar']],
+ ['Standards updated. A sharper jaw would change everything.',64,['Jaw Botox',450,'GlowBar'],['Eyelid surgery',1145,'Room 6']],
+ ['You look tired. Everyone sees it.',71,['Cat-eye thread lift',530,'Room 6'],['Brow lift',1630,'Room 6']],
+ ['Standards updated. People look at your nose and then at the floor.',62,['Revision rhinoplasty',2750,'Room 6'],['Filler kit',90,'Your own two hands']],
+ ['Your face is sliding off its bones.',70,['Second facelift',3850,'Room 6'],['Lip kit',75,'Your own two hands']],
+ ['One more and I’ll stop. One more and I’ll stop.',61,['Permanent filler',420,'Room 6'],['Thread kit',240,'Your own two hands']],
+];
+const LAST=STEPS.length, $=id=>document.getElementById(id), m=$('m'), cash=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
+const framed=self!==top;
+let n=0, money=9900;
+const pics=Array.from({length:LAST+1},(_,i)=>{const p=new Image;p.alt='';if(i<2)p.src=`${i}.jpg`;if(!i)p.className='on';$('pics').prepend(p);return p});
+const load=i=>{const p=pics[i];if(p&&!p.src)p.src=`${i}.jpg`};
+function show(){
+  load(n);load(n+1);load(n+2);
+  const was=m.querySelector('img.on'), now=pics[n];
+  now.decode().catch(()=>{}).then(()=>{if(now!==pics[n])return;pics.forEach(p=>p.classList.toggle('on',p===now))});
+  m.classList.toggle('dark',n>=4);
+  $('money').textContent=cash(money);
+  if(n===LAST)return finish(true);
+  const [line,score,...picks]=STEPS[n];
+  $('line').textContent=line;$('score').textContent=score;$('note').hidden=n>0;
+  $('picks').replaceChildren(...picks.map(([what,cost,who])=>{const b=document.createElement('button'),s=document.createElement('span');b.append(what);s.textContent=`${cash(cost)}, ${who}`;b.append(s);b.onclick=()=>{money-=cost;n++;show()};return b}));
+}
+function finish(never){
+  $('play').hidden=true;$('end').hidden=false;
+  $('how').textContent=never?'You didn’t stop.':n?`You stopped at ${n}.`:'You changed nothing.';
+  $('what').textContent=never?'The mirror ran out first. In the full game it doesn’t.':n>4?'That was already too many. In the full game it keeps asking, and rent is due.':n?'Good. Now try it with rent due, a score that moves, and a mirror that talks back.':'The hardest button to press. In the full game it is an ending.';
+  if(never)$('score').textContent='100';
+  $('how').focus({preventScroll:true});
+}
+function text(){return n===LAST?'I didn’t stop. Where would you?':n?`I stopped at ${n}. Where would you?`:'I changed nothing. Would you?'}
+$('stop').onclick=()=>finish(false);
+$('again').onclick=()=>{n=0;money=9900;$('end').hidden=true;$('play').hidden=false;show();$('stop').focus({preventScroll:true})};
+$('share').onclick=async()=>{const url=SHOP,data={text:text(),url};
+  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(`${data.text} ${url}`);$('share').textContent='Copied';setTimeout(()=>$('share').textContent='Share',1800)}}
+  catch(e){if(e.name!=='AbortError')window.prompt?.('Copy this',`${data.text} ${url}`)}};
+// On the shop page the button moves the page to the offer; anywhere else it opens the shop.
+const home=framed&&(()=>{try{return top.location.host===location.host}catch{return false}})();
+$('get').href=SHOP+'#buy';
+if(home){$('get').onclick=e=>{e.preventDefault();top.document.getElementById('buy').scrollIntoView()}}else $('get').target='_blank';
+show();
+}
+</script></body></html>
