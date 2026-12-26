@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Just One More | Music AI Arcade</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A cute makeover game that doesn't stay cute. $5, with four more games included. Try the mirror free in your browser.">
+<meta name="description" content="A cute makeover game that doesn't stay cute. $10, with four more games included. Try the mirror free in your browser.">
 <link rel="canonical" href="https://musicailab.com/games/">
 <meta property="og:title" content="Where would you stop?"><meta property="og:description" content="Just One More: a cute makeover game that doesn't stay cute. Try the mirror free.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://musicailab.com/games/">
@@ -18,7 +18,7 @@ a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px
 nav{position:sticky;top:0;z-index:5;background:var(--peach);padding:0 max(5vw,18px)}
 nav .in{display:flex;align-items:center;gap:24px;min-height:62px}nav a{text-decoration:none;padding:8px 0}nav a:first-child{margin-right:auto;font-family:Young,serif;font-weight:400;font-size:20px}
 .buy{display:inline-block;text-align:center;background:var(--hot);color:#fff;text-decoration:none;border-radius:12px;padding:14px 30px;font-size:21px}
-nav .buy{padding:8px 18px;font-size:17px}.buy:hover{background:#a81f4f}
+nav .buy{padding:8px 18px;font-size:17px}.soon,.soon:hover{background:none!important;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.buy:hover{background:#a81f4f}
 .hero{padding-top:clamp(18px,3vw,40px)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:30px 70px;align-items:center}
 h1{font-size:clamp(50px,8vw,100px);color:var(--hot)}.lead{font-size:clamp(20px,2.2vw,25px);line-height:1.35;margin:18px 0 26px;max-width:24em}
 .cost{margin-top:16px;max-width:27em}
@@ -51,7 +51,7 @@ footer{background:var(--night);color:#f3e4d6;padding:28px max(5vw,18px)}footer .
 <section class="offer band" id="buy"><div class="in">
  <div><h2>One price. Five games.</h2><p>Pay <span data-price></span> once and they are all yours. No subscription, and nothing to buy inside the games.</p>
  <a class="buy" data-buy>Buy for <span data-price></span></a>
- <p>You pay through itch.io, and the download link comes by email. So you can buy on your phone and install on your computer later.</p></div>
+ <p id="how">You pay through itch.io, and the download link comes by email. So you can buy on your phone and install on your computer later.</p></div>
  <div class="list"><div class="big"><img src="jom.jpg" alt="The same face twice: bright and smooth on the left, dark and overdone on the right"><div><h3>Just One More</h3><p>32 treatments, from $45 ear tape to surgery. A good clinic, a cheap one, a back room, or your own two hands. Rent is due every week. Four endings, and one is a way out.</p><p class="runs">Mac</p></div></div>
  <div class="four" id="four"></div></div>
 </div></section>
@@ -70,11 +70,12 @@ footer{background:var(--night);color:#f3e4d6;padding:28px max(5vw,18px)}footer .
 {
 const itch=`https://${SHOP.user}.itch.io/`, all=s=>document.querySelectorAll(s);
 for(const e of all('[data-price]'))e.textContent=SHOP.price;
-for(const e of all('[data-buy]'))e.href=`${itch}${SHOP.page}/purchase`;
+for(const e of all('[data-buy]')){if(SHOP.onSale)e.href=`${itch}${SHOP.page}/purchase`;else{e.textContent=`${SHOP.price}, coming soon`;e.classList.add('soon')}}
+if(!SHOP.onSale){document.querySelector('nav .buy').textContent='Full game';document.getElementById('how').textContent='Not on sale yet. Until then, play the mirror above and the 28 free games below.'}
 document.getElementById('four').innerHTML=PAID.map(([id,name,text,runs])=>`<div><img src="${id}.jpg" alt=""><span><h3>${name}</h3><p>${text}</p><p class="runs">${runs}</p></span></div>`).join('');
 document.getElementById('shelves').innerHTML=Object.entries(FREE).map(([kind,ids])=>`<h3>${kind}</h3><div class="grid">${ids.map(id=>`<a href="${itch}${id}"><img loading="lazy" src="free/${id}.jpg" alt=""><b>${ABOUT[id][0]}</b>${ABOUT[id][1]}</a>`).join('')}</div>`).join('');
 }
 </script>
 <!-- Opens itch.io's payment window over this page. If it can't load, the buttons are still ordinary links. -->
-<script async src="https://static.itch.io/api.js" onload="for(const b of document.querySelectorAll('[data-buy]'))Itch.attachBuyButton(b,{user:SHOP.user,game:SHOP.page})"></script>
+<script async src="https://static.itch.io/api.js" onload="if(SHOP.onSale)for(const b of document.querySelectorAll('[data-buy]'))Itch.attachBuyButton(b,{user:SHOP.user,game:SHOP.page})"></script>
 </body></html>

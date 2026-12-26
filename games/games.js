@@ -1,6 +1,7 @@
 // The shop. Change prices and games here; index.html reads this.
 const SHOP = {
-  price: "$5",
+  onSale: false,             // true once the paid itch.io page is up; until then the buttons say "coming soon"
+  price: "$10",
   user: "yksanjo1",          // itch.io name
   page: "just-one-more",     // the one paid itch.io page, holding all five games
 };
