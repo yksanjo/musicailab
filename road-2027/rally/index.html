@@ -15,7 +15,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 h1{font-size:18px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .seg{display:flex;background:var(--up);border-radius:8px;padding:3px}.seg button{padding:5px 16px;border-radius:6px;font-weight:600;min-height:36px}.seg [aria-pressed=true]{background:var(--sign);color:#16181a}
 .view{position:relative;overflow:hidden;background:#0d0e10;touch-action:none}
-#stage{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;outline:0;cursor:grab}
+#stage{position:absolute;left:0;top:0;--k:1;width:calc(100%*var(--k))!important;height:calc(100%*var(--k))!important;transform:scale(calc(1/var(--k)));transform-origin:0 0;display:block;outline:0;cursor:grab}
 .cap{position:absolute;left:20px;top:16px;pointer-events:none;text-shadow:0 1px 10px #0009}.cap b{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.05}.cap span{font-size:14px}
 .dock{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;background:linear-gradient(#0000,#000b);display:grid;gap:10px}
 .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}.row>*{flex:none}
@@ -47,7 +47,8 @@ body.drive .stageonly,body:not(.drive) .driveonly{display:none}
 @media(max-width:820px){body{grid-template:auto minmax(0,1fr) minmax(200px,38%)/minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}body.drive{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}.grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}.own p{display:none}.own{padding:10px 16px}body.idle .spd,body.idle #map{transform:translateY(100px)}.spd{bottom:208px;right:16px;width:130px}.spd b{font-size:50px}#map{width:92px;height:92px;bottom:206px;left:10px}.tim b{font-size:28px}.pos b{font-size:34px}.call{top:74px;font-size:22px}.call svg{width:40px;height:40px}.cap{left:16px}.dock{padding:20px 12px 8px;gap:6px}}
 @media(max-width:820px),(hover:none){body.drive #paints,.hint{display:none!important}.pads{bottom:124px;transition:transform .35s}body.idle .pads{transform:translateY(100px)}.pads div{gap:6px}.pad{width:clamp(56px,16vw,72px);height:72px;font-size:14px}}
 @media(hover:hover) and (min-width:821px){.pads{display:none}}
-@media(max-height:560px){.spd{bottom:120px}#map{bottom:116px;width:110px;height:110px}}
+@media(max-height:560px) and (max-width:820px){.spd{bottom:206px!important}#map{bottom:206px!important}}
+@media(max-height:560px) and (min-width:821px){.spd{bottom:120px}#map{bottom:116px;width:110px;height:110px}}
 </style>
 </head><body style="margin:0">
 <div class="top"><claude-header><h1><a href="../" style="color:inherit">資料に戻る</a></h1><div class="seg"><button id="mStage" aria-pressed="true">Stage</button><button id="mDrive" aria-pressed="false">Drive</button></div></claude-header></div>
@@ -59,13 +60,13 @@ body.drive .stageonly,body:not(.drive) .driveonly{display:none}
 <div class="dock"><div class="row driveonly"><button class="chip go" id="race">Start race</button><div class="grp" id="cams" role="group" aria-label="Camera"></div><button class="chip" id="auto" aria-pressed="true">Drives itself</button><button class="chip" id="snd" aria-pressed="true">Sound</button><button class="chip" id="gfx">Graphics: auto</button><span class="chip hint" style="display:grid;place-items:center">Arrows or WASD, Shift boost, Space slide, C camera</span></div>
 <div class="row stageonly" id="tools"><button class="chip" id="spin" aria-pressed="true">Spin</button><button class="chip" id="fast" aria-pressed="false">Fast spin</button><button class="chip" id="turn">Rotate 90°</button><button class="chip" id="embOff" aria-pressed="false">Hide emblem</button><button class="chip" id="save" hidden>Save GLB</button></div>
 <div class="row" id="paints" aria-label="Paint"></div><div class="row" id="bgs" aria-label="Backdrop"></div></div>
-<div class="load" id="load"><strong id="lt">Loading the 3D engine</strong><i id="lb"></i></div><div class="note" id="note" role="status" hidden></div></main>
+<div class="load" id="load"><strong id="lt">読み込み中です</strong><i id="lb"></i></div><div class="note" id="note" role="status" hidden></div></main>
 <aside class="side"><div class="own"><p>Drop in the official files. They stay in this browser tab and are never uploaded.</p><div><label class="up">Load car (.glb)<input type="file" id="fcar" accept=".glb"></label><label class="up">Load emblem<input type="file" id="femb" accept=".glb,.png,.jpg,.jpeg,.svg,.webp"></label></div></div>
 <div class="row cats" id="cats"></div><div class="grid" id="grid"></div></aside>
 <script>window.kitEvent=(k,v)=>window.onKit?.(k,v)</script>
 <script type="module">
 {
-const $=i=>document.getElementById(i),WASM=20772517;let api,ready=false,CAT={},TH={},cat='Vehicles',item='ridge-rally',emb='emblem-ridge',mode='stage',held=null;
+const $=i=>document.getElementById(i),WASM=20770204;let api,ready=false,CAT={},TH={},cat='Vehicles',item='ridge-rally',emb='emblem-ridge',mode='stage',held=null;
 const send=(...a)=>api&&api.cmd(a.join('|'));const press=(el,on)=>el.setAttribute('aria-pressed',on);
 let nt;const note=t=>{$('note').textContent=t;$('note').hidden=false;clearTimeout(nt);nt=setTimeout(()=>$('note').hidden=true,3500)};
 const PAINT=[['Forest',[.03,.16,.13],.35,.3],['Snow white',[.82,.83,.82],.05,.35],['Signal red',[.55,.02,.018],.2,.3],['Deep blue',[.012,.05,.24],.4,.28],['Amber',[.86,.4,.02],.2,.32],['Graphite',[.05,.053,.06],.7,.3],['Silver',[.55,.57,.6],.85,.28],['Sand matte',[.45,.35,.21],0,.8],['Mint',[.3,.6,.5],.05,.35],['Plum',[.16,.025,.1],.5,.26]];
@@ -78,7 +79,8 @@ function show(k){item=k;const c=CAT[k],s=c.size,big=Math.max(s[0],s[1]);
  send('show',k+'.glb',s[0],s[2],s[1],big<6&&k!=='plinth'?1:0,...(c.eye||[]));$('name').textContent=c.title;const f=v=>v<1?Math.round(v*100)+' cm':v.toFixed(2)+' m';$('info').textContent=`${f(s[1])} long, ${f(s[0])} wide, ${f(s[2])} high. ${c.tris.toLocaleString()} triangles`;$('save').hidden=!saver;grid()}
 function setEmb(k){emb=k;send('emblem',k==='none'?'none':k.startsWith('slot:')?k:k+'.glb');press($('embOff'),k==='none')}
 function grid(){$('grid').replaceChildren(...Object.entries(CAT).filter(([,c])=>c.cat===cat).map(([k,c])=>{const b=document.createElement('button');b.className='card';const i=new Image();i.src=TH[k]||'';i.alt='';b.append(i,c.title);press(b,k===item);b.onclick=()=>show(k);return b}))}
-function setMode(m){mode=m;if(m==='drive'&&!item.startsWith('slot:')&&!drivable(item)){show('ridge-rally')}document.body.classList.toggle('drive',m==='drive');press($('mStage'),m==='stage');press($('mDrive'),m==='drive');send('mode',m);racing=false;ui();wake();if(m==='drive'){setAuto(true);setCam('tv');note('Sit back, or press any arrow key to take the wheel')}audio()}
+function setMode(m){mode=m;if(m==='drive'&&!item.startsWith('slot:')&&!drivable(item)){show('ridge-rally')}document.body.classList.toggle('drive',m==='drive');press($('mStage'),m==='stage');press($('mDrive'),m==='drive');send('mode',m);racing=false;ui();wake();if(m==='drive'){warm();setAuto(true);setCam('tv');note('Sit back, or press any arrow key to take the wheel')}audio()}
+let warmed=false;function warm(){if(warmed)return;warmed=true;$('lb').hidden=true;$('lt').textContent='コースを準備中です';$('load').hidden=false;let ok=0,last=performance.now(),t0=last;const f=t=>{const d=t-last;last=t;ok=d<75?ok+1:0;if((t-t0>2500&&ok>14)||t-t0>30000)$('load').hidden=true;else requestAnimationFrame(f)};requestAnimationFrame(f)}
 function setAuto(on){auto=on;send('auto',on?1:0);press($('auto'),on);if(on&&!racing)setCam('tv')}
 let auto=true,racing=false,camera='tv',snd=true,tier=-1;const CAMS=[['tv','TV'],['chase','Chase'],['driver','Driver'],['hood','Hood']];
 CAMS.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>setCam(k);b.dataset.c=k;$('cams').append(b)});
@@ -132,7 +134,7 @@ window.onKit=(k,s)=>{
   let g=GEAR.findIndex(q=>v<q);if(g<0)g=5;const lo=g?GEAR[g-1]*.62:0,rpm=Math.min(1,Math.max(.08,(v-lo)/(Math.min(300,GEAR[g])-lo)));$('gear').textContent=`km/h, gear ${g+1}`;$('rev').style.setProperty('--r',rpm*100+'%');$('rev').classList.toggle('hot',rpm>.94);
   if($('end').hidden)$('pos').textContent=['1st','2nd','3rd','4th'][a[4]-1];map(a[11]);if(a[3]!==camera&&a[3]){camera=a[3];markCam()}
   if(A&&snd){const n=A.c.currentTime,s=(p,x,t=.05)=>p.setTargetAtTime(x,n,t),f=44+rpm*150+g*5,gas=Math.max(0,+a[10]),ex=camera==='driver'?.62:1;for(const[o,m]of A.o)s(o.frequency,f*m*2*(a[7]==='1'?1.18:1),.035);s(A.lp.frequency,(380+rpm*1500+gas*1300)*ex);s(A.g.gain,.16+gas*.16);s(A.grav.gain,a[7]==='1'?0:Math.min(.5,v/320)*(a[9]==='1'?1:.18));s(A.wind.gain,Math.min(.4,(v/300)**2*.5));s(A.skid.gain,a[9]==='1'?0:Math.min(.25,Math.max(0,a[8]-.12)*1.6));if(g!==A.last){A.last=g;blip(90,.07,.12,'sawtooth')}}}
- else if(k==='track')track(s);else if(k==='corner')corner(s);else if(k==='jump'){call('<svg viewBox="0 0 54 54"><path d="M4 46L26 26h8L50 46z" fill="#16181a"/><path d="M8 22Q27 2 46 18" fill="none" stroke="#16181a" stroke-width="5"/></svg><span>Jump</span>',1700);say('jump')}
+ else if(k==='scale'){$('stage').style.setProperty('--k',Math.min(1,s/(devicePixelRatio||1)))}else if(k==='track')track(s);else if(k==='corner')corner(s);else if(k==='jump'){call('<svg viewBox="0 0 54 54"><path d="M4 46L26 26h8L50 46z" fill="#16181a"/><path d="M8 22Q27 2 46 18" fill="none" stroke="#16181a" stroke-width="5"/></svg><span>Jump</span>',1700);say('jump')}
  else if(k==='hit'){blip(95,.22,Math.min(.8,s*.08),'sine')}
  else if(k==='count'){const n=+s;if(n>3)return;$('big').textContent=n||'Go';$('big').hidden=false;blip(n?440:880,n?.16:.5,.22);if(!n){clearTimeout(nt2);nt2=setTimeout(()=>$('big').hidden=true,800)}}
  else if(k==='finish'){const[p,b]=s.split('|');$('endt').textContent='You finished';$('endp').textContent=['1st','2nd','3rd','4th'][p-1];$('endb').textContent=`Best lap ${b} seconds`;$('end').hidden=false}
@@ -141,12 +143,11 @@ markCam();
 async function boot(){try{
  [CAT,TH]=await Promise.all(['catalogue.json','thumbs.json'].map(async u=>(await fetch(u)).json()));const cs=[...new Set(Object.values(CAT).map(c=>c.cat))];
  cs.forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;press(b,n===cat);b.onclick=()=>{cat=n;[...$('cats').children].forEach(x=>press(x,x===b));$('grid').scrollTop=0;grid()};$('cats').append(b)});grid();
- const m=await import('./showroom.js'),r=await fetch('showroom.wasm'),rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lb').style.setProperty('--p',Math.min(100,n/WASM*100)+'%')}
- $('lt').textContent='Starting the stage';await new Promise(r=>setTimeout(r,30));
+ const m=await import('./showroom.js?v=4'),r=await fetch('showroom.wasm?v=4'),rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('lb').style.setProperty('--p',Math.min(100,n/WASM*100)+'%')}
+ $('lt').textContent='まもなく始まります';await new Promise(r=>setTimeout(r,30));
  const bytes=await new Blob(ch).arrayBuffer();api=m;
  try{await m.default({module_or_path:bytes})}catch(e){if(!String(e).includes('control flow'))throw e}
- const D=Math.min(devicePixelRatio||1,1.75);send('dpr',D);if(matchMedia('(pointer:coarse)').matches){send('tier',1);send('tier',-1)}
- show('ridge-rally');setTimeout(()=>{$('load').hidden=true},9000)
+ show('ridge-rally');setTimeout(()=>{if(!warmed)$('load').hidden=true},9000)
 }catch(e){console.error(e);$('lt').textContent='この環境では3Dを表示できません。「資料に戻る」から映像をご覧ください。 The 3D could not start here. Please go back and watch the video.';$('lb').hidden=true}}
 boot();
 }
