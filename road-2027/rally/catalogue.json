@@ -1,0 +1,901 @@
+{
+ "ridge-sedan": {
+  "title": "Ridge sedan",
+  "cat": "Vehicles",
+  "tris": 28872,
+  "size": [
+   2.04,
+   4.6,
+   1.41
+  ],
+  "kb": 413,
+  "eye": [
+   -0.28,
+   1.115,
+   1.024
+  ]
+ },
+ "ridge-rally": {
+  "title": "Ridge rally car",
+  "cat": "Vehicles",
+  "tris": 43096,
+  "size": [
+   2.06,
+   4.71,
+   1.48
+  ],
+  "kb": 620,
+  "eye": [
+   -0.28,
+   1.115,
+   1.035
+  ]
+ },
+ "switchback-hatch": {
+  "title": "Switchback hot hatch",
+  "cat": "Vehicles",
+  "tris": 33206,
+  "size": [
+   2.0,
+   4.1,
+   1.47
+  ],
+  "kb": 445,
+  "eye": [
+   -0.28,
+   1.175,
+   0.996
+  ]
+ },
+ "longroof-wagon": {
+  "title": "Longroof wagon",
+  "cat": "Vehicles",
+  "tris": 28586,
+  "size": [
+   2.03,
+   4.8,
+   1.55
+  ],
+  "kb": 408,
+  "eye": [
+   -0.2,
+   1.175,
+   1.012
+  ]
+ },
+ "trailhead-wagon": {
+  "title": "Trailhead lifted wagon",
+  "cat": "Vehicles",
+  "tris": 38076,
+  "size": [
+   2.08,
+   4.75,
+   2.12
+  ],
+  "kb": 490,
+  "eye": [
+   -0.18,
+   1.375,
+   1.046
+  ]
+ },
+ "snowline-wagon": {
+  "title": "Snowline ski wagon",
+  "cat": "Vehicles",
+  "tris": 43144,
+  "size": [
+   2.08,
+   4.87,
+   1.83
+  ],
+  "kb": 565,
+  "eye": [
+   -0.18,
+   1.375,
+   1.046
+  ]
+ },
+ "summit-4x4": {
+  "title": "Summit boxy 4x4",
+  "cat": "Vehicles",
+  "tris": 50426,
+  "size": [
+   2.03,
+   4.47,
+   2.05
+  ],
+  "kb": 783,
+  "eye": [
+   0.02,
+   1.545,
+   1.012
+  ]
+ },
+ "apex-coupe": {
+  "title": "Apex coupe",
+  "cat": "Vehicles",
+  "tris": 28700,
+  "size": [
+   2.03,
+   4.4,
+   1.27
+  ],
+  "kb": 425,
+  "eye": [
+   -0.45,
+   0.985,
+   1.012
+  ]
+ },
+ "apex-gt": {
+  "title": "Apex time-attack coupe",
+  "cat": "Vehicles",
+  "tris": 34534,
+  "size": [
+   2.1,
+   4.5,
+   1.39
+  ],
+  "kb": 466,
+  "eye": [
+   -0.45,
+   0.985,
+   1.057
+  ]
+ },
+ "hopper-van": {
+  "title": "Hopper micro van",
+  "cat": "Vehicles",
+  "tris": 31338,
+  "size": [
+   1.75,
+   3.47,
+   1.87
+  ],
+  "kb": 452,
+  "eye": [
+   0.76,
+   1.575,
+   0.833
+  ]
+ },
+ "hopper-camper": {
+  "title": "Hopper weekend camper van",
+  "cat": "Vehicles",
+  "tris": 40934,
+  "size": [
+   1.75,
+   3.45,
+   2.03
+  ],
+  "kb": 503,
+  "eye": [
+   0.76,
+   1.575,
+   0.833
+  ]
+ },
+ "carry-truck": {
+  "title": "Carry micro truck",
+  "cat": "Vehicles",
+  "tris": 30290,
+  "size": [
+   1.75,
+   3.45,
+   1.79
+  ],
+  "kb": 427,
+  "eye": [
+   0.76,
+   1.495,
+   0.833
+  ]
+ },
+ "carry-canvas": {
+  "title": "Carry canvas-back truck",
+  "cat": "Vehicles",
+  "tris": 31430,
+  "size": [
+   1.75,
+   3.47,
+   1.93
+  ],
+  "kb": 463,
+  "eye": [
+   0.76,
+   1.495,
+   0.833
+  ]
+ },
+ "carry-camper": {
+  "title": "Carry camper truck",
+  "cat": "Vehicles",
+  "tris": 29502,
+  "size": [
+   1.75,
+   3.45,
+   2.02
+  ],
+  "kb": 404,
+  "eye": [
+   0.76,
+   1.495,
+   0.833
+  ]
+ },
+ "postcard-70": {
+  "title": "Postcard retro coupe",
+  "cat": "Vehicles",
+  "tris": 31590,
+  "size": [
+   1.81,
+   4.03,
+   1.37
+  ],
+  "kb": 459,
+  "eye": [
+   -0.28,
+   1.075,
+   0.872
+  ]
+ },
+ "postcard-wagon": {
+  "title": "Postcard retro wagon",
+  "cat": "Vehicles",
+  "tris": 28368,
+  "size": [
+   1.82,
+   4.05,
+   1.51
+  ],
+  "kb": 411,
+  "eye": [
+   -0.2,
+   1.135,
+   0.878
+  ]
+ },
+ "rescue-4x4": {
+  "title": "Mountain rescue 4x4",
+  "cat": "Vehicles",
+  "tris": 39438,
+  "size": [
+   2.03,
+   4.27,
+   1.98
+  ],
+  "kb": 519,
+  "eye": [
+   0.02,
+   1.545,
+   1.012
+  ]
+ },
+ "emblem-ridge": {
+  "title": "Ridge crest emblem",
+  "cat": "Emblems",
+  "tris": 2980,
+  "size": [
+   1.0,
+   0.11,
+   1.0
+  ],
+  "kb": 83
+ },
+ "emblem-switchback": {
+  "title": "Switchback road emblem",
+  "cat": "Emblems",
+  "tris": 4152,
+  "size": [
+   1.0,
+   0.11,
+   1.0
+  ],
+  "kb": 104
+ },
+ "emblem-turbine": {
+  "title": "Turbine emblem",
+  "cat": "Emblems",
+  "tris": 4016,
+  "size": [
+   1.0,
+   0.11,
+   1.0
+  ],
+  "kb": 112
+ },
+ "emblem-shield": {
+  "title": "Peak shield emblem",
+  "cat": "Emblems",
+  "tris": 844,
+  "size": [
+   0.84,
+   0.12,
+   0.99
+  ],
+  "kb": 21
+ },
+ "slot-emblem": {
+  "title": "Blank emblem slot (your logo file goes here)",
+  "cat": "Slots",
+  "tris": 1556,
+  "size": [
+   1.0,
+   0.07,
+   1.0
+  ],
+  "kb": 47
+ },
+ "plinth": {
+  "title": "Display plinth with turntable",
+  "cat": "Slots",
+  "tris": 1920,
+  "size": [
+   6.24,
+   6.24,
+   0.16
+  ],
+  "kb": 54
+ },
+ "rescue-helicopter": {
+  "title": "Mountain rescue helicopter",
+  "cat": "Vehicles",
+  "tris": 17244,
+  "size": [
+   9.85,
+   12.71,
+   3.75
+  ],
+  "kb": 390
+ },
+ "flat-four-engine": {
+  "title": "Flat-four engine",
+  "cat": "Parts",
+  "tris": 9772,
+  "size": [
+   1.19,
+   0.64,
+   0.88
+  ],
+  "kb": 248
+ },
+ "turbocharger": {
+  "title": "Turbocharger",
+  "cat": "Parts",
+  "tris": 4584,
+  "size": [
+   0.42,
+   0.37,
+   0.39
+  ],
+  "kb": 115
+ },
+ "intercooler": {
+  "title": "Front-mount intercooler",
+  "cat": "Parts",
+  "tris": 2628,
+  "size": [
+   1.08,
+   0.26,
+   0.37
+  ],
+  "kb": 63
+ },
+ "gearbox": {
+  "title": "Six-speed gearbox",
+  "cat": "Parts",
+  "tris": 2388,
+  "size": [
+   0.43,
+   0.74,
+   0.52
+  ],
+  "kb": 80
+ },
+ "coilover": {
+  "title": "Coil-over damper",
+  "cat": "Parts",
+  "tris": 2496,
+  "size": [
+   0.12,
+   0.12,
+   0.62
+  ],
+  "kb": 77
+ },
+ "brake-kit": {
+  "title": "Brake disc and caliper",
+  "cat": "Parts",
+  "tris": 4284,
+  "size": [
+   0.12,
+   0.36,
+   0.34
+  ],
+  "kb": 146
+ },
+ "exhaust": {
+  "title": "Twin-tip exhaust",
+  "cat": "Parts",
+  "tris": 1984,
+  "size": [
+   0.75,
+   1.28,
+   0.18
+  ],
+  "kb": 48
+ },
+ "wheel-split5-road": {
+  "title": "Split five-spoke wheel",
+  "cat": "Wheels",
+  "tris": 4052,
+  "size": [
+   0.23,
+   0.66,
+   0.66
+  ],
+  "kb": 118
+ },
+ "wheel-mesh-road": {
+  "title": "Mesh wheel",
+  "cat": "Wheels",
+  "tris": 5132,
+  "size": [
+   0.23,
+   0.66,
+   0.66
+  ],
+  "kb": 143
+ },
+ "wheel-six-gravel": {
+  "title": "Rally six-spoke wheel",
+  "cat": "Wheels",
+  "tris": 6260,
+  "size": [
+   0.23,
+   0.69,
+   0.69
+  ],
+  "kb": 191
+ },
+ "wheel-steel-road": {
+  "title": "Steel wheel",
+  "cat": "Wheels",
+  "tris": 4452,
+  "size": [
+   0.23,
+   0.66,
+   0.66
+  ],
+  "kb": 133
+ },
+ "wheel-dish-road": {
+  "title": "Retro dish wheel",
+  "cat": "Wheels",
+  "tris": 3956,
+  "size": [
+   0.23,
+   0.66,
+   0.66
+  ],
+  "kb": 119
+ },
+ "wheel-fan-road": {
+  "title": "Fan-blade wheel",
+  "cat": "Wheels",
+  "tris": 3944,
+  "size": [
+   0.23,
+   0.66,
+   0.66
+  ],
+  "kb": 115
+ },
+ "wheel-six-snow": {
+  "title": "Studded snow wheel",
+  "cat": "Wheels",
+  "tris": 6260,
+  "size": [
+   0.23,
+   0.69,
+   0.69
+  ],
+  "kb": 190
+ },
+ "bucket-seat": {
+  "title": "Bucket seat",
+  "cat": "Parts",
+  "tris": 2240,
+  "size": [
+   0.58,
+   0.69,
+   0.98
+  ],
+  "kb": 54
+ },
+ "steering-wheel": {
+  "title": "Steering wheel",
+  "cat": "Parts",
+  "tris": 2296,
+  "size": [
+   0.38,
+   0.15,
+   0.38
+  ],
+  "kb": 56
+ },
+ "shifter": {
+  "title": "Gear shifter",
+  "cat": "Parts",
+  "tris": 912,
+  "size": [
+   0.16,
+   0.2,
+   0.3
+  ],
+  "kb": 24
+ },
+ "radiator": {
+  "title": "Radiator and twin fans",
+  "cat": "Parts",
+  "tris": 2492,
+  "size": [
+   0.68,
+   0.1,
+   0.5
+  ],
+  "kb": 84
+ },
+ "light-pod": {
+  "title": "Rally light pod",
+  "cat": "Parts",
+  "tris": 3160,
+  "size": [
+   1.04,
+   0.11,
+   0.29
+  ],
+  "kb": 87
+ },
+ "rear-wing": {
+  "title": "Rear wing",
+  "cat": "Parts",
+  "tris": 676,
+  "size": [
+   1.51,
+   0.4,
+   0.41
+  ],
+  "kb": 20
+ },
+ "roof-box": {
+  "title": "Hard-shell roof box",
+  "cat": "Gear",
+  "tris": 860,
+  "size": [
+   0.95,
+   1.92,
+   0.41
+  ],
+  "kb": 21
+ },
+ "mountain-bike": {
+  "title": "Mountain bike",
+  "cat": "Gear",
+  "tris": 4728,
+  "size": [
+   0.75,
+   1.82,
+   1.01
+  ],
+  "kb": 150
+ },
+ "snowboard": {
+  "title": "Snowboard",
+  "cat": "Gear",
+  "tris": 1896,
+  "size": [
+   0.31,
+   1.56,
+   0.22
+  ],
+  "kb": 46
+ },
+ "dome-tent": {
+  "title": "Dome tent",
+  "cat": "Gear",
+  "tris": 1700,
+  "size": [
+   2.3,
+   2.32,
+   1.27
+  ],
+  "kb": 42
+ },
+ "camp-stove": {
+  "title": "Camp stove and kettle",
+  "cat": "Gear",
+  "tris": 1608,
+  "size": [
+   0.48,
+   0.28,
+   0.34
+  ],
+  "kb": 43
+ },
+ "campfire": {
+  "title": "Campfire",
+  "cat": "Gear",
+  "tris": 462,
+  "size": [
+   0.96,
+   0.95,
+   0.61
+  ],
+  "kb": 28
+ },
+ "tool-chest": {
+  "title": "Tool chest",
+  "cat": "Gear",
+  "tris": 2496,
+  "size": [
+   0.72,
+   0.5,
+   0.94
+  ],
+  "kb": 72
+ },
+ "trolley-jack": {
+  "title": "Trolley jack",
+  "cat": "Gear",
+  "tris": 1656,
+  "size": [
+   0.38,
+   0.93,
+   0.77
+  ],
+  "kb": 51
+ },
+ "helmet": {
+  "title": "Rally helmet",
+  "cat": "Gear",
+  "tris": 2344,
+  "size": [
+   0.26,
+   0.37,
+   0.3
+  ],
+  "kb": 46
+ },
+ "shiba": {
+  "title": "Shiba co-pilot",
+  "cat": "Gear",
+  "tris": 4512,
+  "size": [
+   0.29,
+   0.9,
+   0.88
+  ],
+  "kb": 88
+ },
+ "road-straight": {
+  "title": "Road straight, 20 m",
+  "cat": "Place",
+  "tris": 120,
+  "size": [
+   9.4,
+   20.0,
+   0.18
+  ],
+  "kb": 9
+ },
+ "road-hairpin": {
+  "title": "Road hairpin",
+  "cat": "Place",
+  "tris": 1524,
+  "size": [
+   34.0,
+   17.0,
+   0.11
+  ],
+  "kb": 46
+ },
+ "guard-rail": {
+  "title": "Guard rail, 4 m",
+  "cat": "Place",
+  "tris": 484,
+  "size": [
+   0.2,
+   4.0,
+   0.86
+  ],
+  "kb": 16
+ },
+ "curve-mirror": {
+  "title": "Curve mirror",
+  "cat": "Place",
+  "tris": 1020,
+  "size": [
+   0.9,
+   0.37,
+   3.15
+  ],
+  "kb": 31
+ },
+ "cone": {
+  "title": "Traffic cone",
+  "cat": "Place",
+  "tris": 332,
+  "size": [
+   0.38,
+   0.38,
+   0.7
+  ],
+  "kb": 12
+ },
+ "curve-sign": {
+  "title": "Winding-road sign",
+  "cat": "Place",
+  "tris": 720,
+  "size": [
+   0.84,
+   0.08,
+   2.62
+  ],
+  "kb": 19
+ },
+ "vending-machine": {
+  "title": "Vending machine",
+  "cat": "Place",
+  "tris": 3996,
+  "size": [
+   1.02,
+   0.79,
+   1.85
+  ],
+  "kb": 109
+ },
+ "cedar": {
+  "title": "Cedar tree",
+  "cat": "Place",
+  "tris": 284,
+  "size": [
+   3.53,
+   3.61,
+   7.12
+  ],
+  "kb": 20
+ },
+ "cedar-snow": {
+  "title": "Snowy cedar tree",
+  "cat": "Place",
+  "tris": 504,
+  "size": [
+   3.2,
+   3.3,
+   6.64
+  ],
+  "kb": 37
+ },
+ "maple": {
+  "title": "Autumn maple tree",
+  "cat": "Place",
+  "tris": 2160,
+  "size": [
+   3.29,
+   3.69,
+   4.47
+  ],
+  "kb": 114
+ },
+ "boulders": {
+  "title": "Boulder set",
+  "cat": "Place",
+  "tris": 320,
+  "size": [
+   2.57,
+   1.87,
+   1.26
+  ],
+  "kb": 26
+ },
+ "mountain": {
+  "title": "Snow-capped mountain",
+  "cat": "Place",
+  "tris": 5087,
+  "size": [
+   120.87,
+   120.85,
+   51.87
+  ],
+  "kb": 389
+ },
+ "garage": {
+  "title": "Mountain workshop garage",
+  "cat": "Place",
+  "tris": 4732,
+  "size": [
+   8.06,
+   7.2,
+   4.89
+  ],
+  "kb": 134
+ },
+ "fuel-stop": {
+  "title": "Roadside fuel stop",
+  "cat": "Place",
+  "tris": 2016,
+  "size": [
+   6.62,
+   4.62,
+   4.06
+  ],
+  "kb": 51
+ },
+ "service-tent": {
+  "title": "Rally service tent",
+  "cat": "Place",
+  "tris": 1470,
+  "size": [
+   5.23,
+   4.03,
+   3.4
+  ],
+  "kb": 45
+ },
+ "finish-arch": {
+  "title": "Finish arch",
+  "cat": "Place",
+  "tris": 1980,
+  "size": [
+   10.3,
+   1.1,
+   5.6
+  ],
+  "kb": 69
+ },
+ "helipad": {
+  "title": "Helipad",
+  "cat": "Place",
+  "tris": 2228,
+  "size": [
+   14.0,
+   14.0,
+   0.37
+  ],
+  "kb": 69
+ },
+ "tyre-stack": {
+  "title": "Tyre stack barrier",
+  "cat": "Place",
+  "tris": 6144,
+  "size": [
+   1.97,
+   0.65,
+   0.88
+  ],
+  "kb": 145
+ },
+ "windsock": {
+  "title": "Windsock",
+  "cat": "Place",
+  "tris": 432,
+  "size": [
+   1.9,
+   0.56,
+   4.13
+  ],
+  "kb": 14
+ },
+ "cockpit": {
+  "title": "Rally cockpit",
+  "cat": "Parts",
+  "tris": 13030,
+  "size": [
+   1.61,
+   2.4,
+   0.87
+  ],
+  "kb": 347
+ }
+}

@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>3D concept for Subaru</title>
+<meta name="claude:search" content="A one-page Japanese and English concept presentation: a filmed rally game with a link to play it, five looping seasonal road scenes, and what is needed to turn them into an official version. Unsolicited concept, not commissioned.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light;--sun:#f3a766;--ink:#24140d;--deep:#7a2413;--pale:#fff6ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.75 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,52px);font-weight:900;line-height:1.2;text-wrap:balance}h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;line-height:1.3}h3{font-size:21px;font-weight:700}
+.en{font-size:15px;line-height:1.5;opacity:.85;margin-top:6px}video{display:block;width:100%;background:#3a1d12}:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.hero video{aspect-ratio:16/9;max-height:70vh;object-fit:cover}.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.btn{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;background:var(--deep);color:#fff;font-weight:700;font-size:18px;border-radius:10px;text-decoration:none}.btn:hover{background:#5d1a0d}
+.note{font-size:15px;margin-top:12px}.year{background:#12385c;color:#fff}.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(720px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px}.strip figure{margin:0;scroll-snap-align:start}.strip video{aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#0002}.strip figcaption{font-weight:700;font-size:19px;padding-top:10px}
+.nav{display:flex;gap:8px;margin-top:14px}.nav button{font:700 16px/1 inherit;font-family:inherit;min-width:88px;min-height:44px;border:0;border-radius:8px;background:#fff;color:#12385c;cursor:pointer}
+.dl{background:#fff}.dl ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 40px}.dl li{border-top:2px solid var(--ink)}.dl a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;color:var(--ink);font-weight:700;text-decoration:none}.dl a:hover{color:var(--deep);text-decoration:underline}.dl span{font-weight:400;font-size:15px}.next{background:var(--pale)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:28px}.foot{background:var(--deep);color:#fff}.foot a{color:inherit}
+@media(max-width:760px){.top,.three{grid-template-columns:minmax(0,1fr)}.top{align-items:start}}
+</style>
+</head><body style="margin:0">
+<header class="hero"><video id="clip" src="rally.mp4" poster="rally.jpg" muted loop playsinline autoplay aria-label="Rally game"></video>
+<div class="band"><div class="in top"><div><h1>SUBARUファンの皆様に向けた3Dコンセプト</h1><p class="en">A 3D concept for SUBARU fans: a rally game and five road scenes.</p></div>
+<div><a class="btn" href="rally/">ラリーゲームを開く</a><p class="note">ブラウザで動きます。インストールは不要です。初回の読み込みは約20MBです。「Drive」を押すと自動で走り、矢印キーで運転できます。</p><p class="en">Runs in the browser. Press Drive to watch, or use the arrow keys to take the wheel.</p></div></div></div></header>
+<section class="band year"><div class="in"><h2>一本の道、一年の旅</h2><p>四季と夜のループ映像です。看板には公式ロゴを入れられます。</p><p class="en">Five looping scenes, with room for the official logo on the banner.</p>
+<div class="strip" id="strip" tabindex="0" aria-label="Seasonal scenes"></div><div class="nav"><button id="prev">前へ</button><button id="nxt">次へ</button></div></div></section>
+<section class="band dl"><div class="in"><h2>資料のダウンロード</h2><p>社内でのご確認用です。1ファイルずつ保存できます。ゲームが開けない場合は映像をご覧ください。</p><p class="en">For internal review. Each file saves on its own. If the game is blocked on your network, please watch the video.</p><ul id="dl"></ul></div></section>
+<section class="band next"><div class="in"><h2>公式版にするために</h2><p>車とエンブレムはすべてオリジナルのデザインです。映像の看板の「SUBARU」は仮の文字で、公式ロゴではありません。</p><p class="en">Every car and emblem is an original design. The word SUBARU on the banner is placeholder lettering, not the official logo.</p>
+<div class="three"><div><h3>いただきたいもの</h3><p>車両の3Dデータ（GLBなど）、ロゴデータ、使用ガイドライン。</p><p class="en">Official 3D car data, logo files and usage guidelines.</p></div><div><h3>使い方の例</h3><p>米国のファンイベント、店頭の画面、グッズ販売ページ、SNS。</p><p class="en">US fan events, in-store screens, goods pages and social.</p></div><div><h3>始め方</h3><p>車1台、コース1つの小さな試作から。</p><p class="en">Start small: one car, one course.</p></div></div></div></section>
+<footer class="band foot"><div class="in"><p>近藤 ヨシ（Yoshi Kondo）、Music AI Lab、ニューヨーク　<a href="mailto:yoshi@musicailab.com">yoshi@musicailab.com</a></p><p class="note">ご相談用の自主制作コンセプトです。株式会社SUBARUの依頼や承認を受けたものではありません。制作にはBlenderとAIを使用しています。</p><p class="en">Self-initiated concept for discussion. Not commissioned or approved by SUBARU CORPORATION. Made with Blender and AI-assisted production.</p></div></footer>
+<script>{
+document.getElementById('dl').innerHTML=[["Overview.pdf", "概要（PDF）", "0.6 MB"], ["rally.mp4", "ラリーゲーム映像", "5.4 MB"], ["winter.mp4", "冬", "2.7 MB"], ["spring.mp4", "春", "2.8 MB"], ["summer.mp4", "夏", "2.2 MB"], ["fall.mp4", "秋", "3.4 MB"], ["night.mp4", "夜のドライブ", "2.4 MB"]].map(([f,j,z])=>`<li><a href="media/${f}" download>${j}<span>${f.endsWith('pdf')?'PDF':'MP4'}, ${z}</span></a></li>`).join('');
+const s=document.getElementById('strip');s.innerHTML=[['winter','冬','Winter'],['spring','春','Spring'],['summer','夏','Summer'],['fall','秋','Fall'],['night','夜のドライブ','Night drive']].map(([f,j,e])=>`<figure><video src="scenes/${f}.mp4" poster="scenes/${f}.jpg" muted loop playsinline preload="metadata" aria-label="${e}"></video><figcaption>${j} <span class="en">${e}</span></figcaption></figure>`).join('');
+const go=d=>{const w=s.firstElementChild.offsetWidth+16;s.scrollTo({left:(Math.round(s.scrollLeft/w)+d)*w,behavior:'smooth'})};document.getElementById('prev').onclick=()=>go(-1);document.getElementById('nxt').onclick=()=>go(1);s.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
+const q=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(l=>l.forEach(x=>{if(q){x.target.pause();x.target.controls=true}else x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()}),{threshold:.2});document.querySelectorAll('video').forEach(v=>io.observe(v))}
+</script>
+</body></html>
