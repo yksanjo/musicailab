@@ -76,10 +76,12 @@ ridge:{name:'Long ridge',hills:1.1,pts:[0,0,0,-150,-14,-300,-98,-374,-214,-370,-
 hairpins:{name:'Hairpin climb',hills:1.45,pts:[0,0,0,-120,30,-215,118,-222,128,-140,76,-66,120,-4,196,-50,206,-160,262,-228,338,-186,322,-88,268,-6,312,74,292,164,200,160,150,92,66,150,0,95]},
 valley:{name:'Valley run',hills:.7,pts:[0,0,0,-130,-46,-226,-20,-326,70,-370,150,-310,236,-338,320,-290,306,-190,216,-166,196,-80,276,-20,262,80,170,112,104,50,60,110,84,196,30,236,-6,130]}};
 const Q=new URLSearchParams(location.search),course=Object.hasOwn(COURSES,Q.get('course'))?Q.get('course'):'pass';
+// How hard the camera and car shake: 1 is the strongest version, 0 is none.
+const SHAKE=.65;
 // Places in showroom.wasm?v=5. They move if the game is compiled again.
 const PTS_AT=5232736,HILLS_AT=[[976322,11],[976330,6],[976314,3.2],[976306,1.1]],CALM_AT=[[3518612,3.5e-5,.6e-5],[3518620,.2,.05],[867775,.024,.008]];
 function tune(buf){const d=new DataView(buf),set=(at,was,v)=>{if(Math.abs(d.getFloat32(at,true)-was)>1e-4*Math.abs(was))throw Error('showroom.wasm has changed, update the places in index.html');d.setFloat32(at,v,true)};
- for(const[at,v]of HILLS_AT)set(at,v,v*COURSES[course].hills);if(matchMedia('(prefers-reduced-motion: reduce)').matches)for(const[at,v,calm]of CALM_AT)set(at,v,calm);return buf}
+ for(const[at,v]of HILLS_AT)set(at,v,v*COURSES[course].hills);const still=matchMedia('(prefers-reduced-motion: reduce)').matches;for(const[at,v,calm]of CALM_AT)set(at,v,still?calm:v*SHAKE);return buf}
 {const make=WebAssembly.instantiate;WebAssembly.instantiate=async(...a)=>{const r=await make.apply(WebAssembly,a),p=COURSES[course].pts,x=(r.instance||r).exports;if(p&&x.memory)new Float32Array(x.memory.buffer,PTS_AT,38).set(p);return r}}
 for(const[k,c]of Object.entries(COURSES)){const b=document.createElement('button');b.className='chip';b.textContent=c.name;b.setAttribute('aria-pressed',k===course);b.onclick=()=>{if(k!==course)location.search='?course='+k+'&drive=1'};$('courses').append(b)}
 let api,ready=false,CAT={},TH={},cat='Vehicles',item='ridge-rally',emb='emblem-ridge',mode='stage',held=null;
